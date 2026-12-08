@@ -1,15 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Keuzehulp: mag een auteursrechtelijk beschermd werk getoond worden op Collectie Nederland?">
 <title>Mag het op Collectie Nederland?</title>
+<meta name="claude:search" content="Klikbare keuzehulp en beslisboom over auteursrecht: mag een beschermd werk op CollectieNederland.nl getoond worden? Je beantwoordt vragen over het rechtenveld, de rechtenstatus en de manier van tonen (embedden, thumbnails, hosten) en krijgt een uitkomst met reden en vervolgstappen. Met een klikbaar stroomschema, een vertaaltabel van rights statements en een begrippenlijst.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Basisreset (op claude.ai voegt het artifact-skelet dit zelf toe) */
+/* Basisreset */
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
 img { max-width: 100%; }
@@ -436,7 +437,9 @@ footer {
       <div><dt>Hosten</dt><dd>RCE heeft een kopie van de afbeelding op haar eigen server, of die van haar leverancier, en zet die online op CollectieNederland.nl. Het kopiëren en online zetten zijn auteursrechtelijke handelingen. Zonder toestemming is dat een inbreuk, en RCE is daar zelf volledig voor aansprakelijk.</dd></div>
       <div><dt>Cachen</dt><dd>Een tijdelijke, ongewijzigde kopie voor een technisch proces, die daarna weer wordt gewist. Dat mag. Een cache om later aan bezoekers te tonen mag niet zonder afspraken.</dd></div>
       <div><dt>Thumbnail</dt><dd>Een verkleinde kopie. Zelf thumbnails maken en opslaan is een bewerking en verveelvoudiging, dus toestemming nodig (HvJ EU, VG Bild-Kunst, C-392/19). Een thumbnail die bij het opvragen wordt gemaakt en daarna verdwijnt, is caching.</dd></div>
-      <div><dt>MediaManager</dt><dd>De huidige opslag van beelden bij de leverancier van Collectie Nederland. Beelden daaruit overzetten naar een eigen omgeving is een verveelvoudiging, en daarna host RCE ze.</dd></div>
+      <div><dt>MediaManager</dt><dd>De beeldopslag bij de leverancier van CN.nl 1.0, waar beelden van een deel van de bronhouders staan. De MediaManager stopt. Beelden daaruit overzetten naar een eigen omgeving is een verveelvoudiging, en daarna host RCE ze.</dd></div>
+      <div><dt>CN.nl 1.0 en 2.0</dt><dd>Collectie Nederland (CN.nl 1.0) is de huidige, oude site. Collectie Nederland nieuw (CN.nl 2.0) is de nieuwe, die voor de zomer van 2027 live gaat en de beelden embedt.</dd></div>
+      <div><dt>Freeze</dt><dd>Eenmalige omzetting voor bronhouders die (nog) niet via het NDE-datasetregister leveren. Hun records van CN.nl 1.0 gaan naar het nieuwe datamodel en staan als bevroren dataset op CN.nl 2.0, tot uiterlijk 2030 of tot de bronhouder zelf levert.</dd></div>
       <div><dt>Bronhouder</dt><dd>De instelling die de collectiegegevens en beelden levert, meestal via het NDE-datasetregister. Bij de rijkscollectie is dat ook de beheerder van de rijkscollectie.</dd></div>
       <div><dt>Rechthebbende</dt><dd>De maker, diens erfgenamen, of wie de rechten heeft gekregen. Dat kan ook een vertegenwoordiger zijn, zoals Pictoright. Alleen de rechthebbende kan toestemming geven of een CC-licentie toekennen.</dd></div>
       <div><dt>Collectieve beheersorganisatie</dt><dd>Een organisatie (CBO) die de rechten van een groep makers behartigt, licenties geeft en vergoedingen int. Voor beeldmakers is dat Pictoright.</dd></div>
@@ -449,7 +452,7 @@ footer {
       <div><dt>Portretrecht</dt><dd>Staan er herkenbare personen op een foto, dan kunnen die zich soms tegen publicatie verzetten. Dat staat los van het auteursrecht.</dd></div>
       <div><dt>Naburige rechten</dt><dd>Rechten van uitvoerende kunstenaars, zoals acteurs en muzikanten, op opnames van hun uitvoering. Die spelen bij geluid en video, naast het auteursrecht.</dd></div>
       <div><dt>Erfgoedwet</dt><dd>De wet over het beheer van de rijkscollectie. Art. 2.2 vraagt de toegankelijkheid te bevorderen; dat is een inspanningsverplichting, geen plicht om alles online te tonen.</dd></div>
-      <div><dt>Rbr</dt><dd>Regeling beheer rijkscollectie en subsidiëring museale instellingen: de ministeriële regeling met nadere regels bij de Erfgoedwet. Art. 2.2 verplicht beheerders van de rijkscollectie hun registratie actueel te houden en aan te sluiten op het systeem van de minister.</dd></div>
+      <div><dt>Rbr</dt><dd>Regeling beheer rijkscollectie en subsidiëring museale instellingen: de ministeriële regeling met nadere regels bij de Erfgoedwet. Art. 2.2 verplicht beheerders van de rijkscollectie hun registratie actueel te houden en aan te sluiten op het systeem van de minister. Dat systeem is het NDE-datasetregister samen met Collectie Nederland nieuw (CN.nl 2.0).</dd></div>
       <div><dt>DSA</dt><dd>Digital Services Act, de Europese verordening over online diensten. Art. 6 geeft een hoster vrijstelling van aansprakelijkheid onder voorwaarden, zoals prompt handelen na een melding.</dd></div>
       <div><dt>Notice and action</dt><dd>Voorheen notice and takedown. Een hoster moet het makkelijk maken om illegale inhoud te melden (art. 16 DSA). Krijgt RCE een melding van inbreuk, dan moet het werk of de link onverwijld van het platform af.</dd></div>
     </dl>
@@ -540,7 +543,7 @@ const N = {
   q1: {
     type: "q", phase: 2,
     q: "Hoe ga je het werk tonen?",
-    note: "CollectieNederland.nl embedt, ook de kleine versies. De andere keuzes zijn er voor de volledigheid.",
+    note: "Collectie Nederland nieuw (CN.nl 2.0) embedt, ook de kleine versies. De andere keuzes zijn er voor de volledigheid.",
     map: ["Hoe ga je het", "werk tonen?"], x: 640, y: 420, w: 200,
     answers: [
       { label: "Ik ga het werk embedden of framen", short: "embedden / framen", to: "q2",
@@ -566,7 +569,7 @@ const N = {
       { label: "Nee", short: "Nee", to: "q5",
         hint: "Het staat er niet, achter een inlog, of alleen beschikbaar voor Collectie Nederland." }
     ],
-    help: `<p>Embedden en framen mogen alleen als de bronhouder het werk rechtmatig én op het open internet heeft geplaatst. Dan bereik je met Collectie Nederland geen nieuw publiek.</p>
+    help: `<p>Embedden en framen mogen alleen als de bronhouder het werk rechtmatig én op het open internet heeft geplaatst. Dan bereik je met Collectie Nederland geen nieuw publiek (HvJ EU, Svensson, C-466/12).</p>
       <p>Staat het werk achter een slotje, of heeft de bronhouder het alleen voor Collectie Nederland beschikbaar gemaakt? Dan is expliciete toestemming van de rechthebbende nodig.</p>`
   },
   q3: {
@@ -596,7 +599,7 @@ const N = {
     ],
     help: `<p>Pictoright-overeenkomsten bevatten vaak afspraken over embedden door derden. De digitaliseringsovereenkomst tussen Pictoright en RCE eist bijvoorbeeld dat downloaden en embedden door derden wordt verhinderd.</p>
       <p>Bronhouders weten niet altijd wat er in hun overeenkomst staat. Daarom is ‘ja’ een reden om eerst na te vragen.</p>
-      <p class="tip">Gaat het om de RCE-Kunstcollectie? Die komt via de Linked Data Voorziening van de RCE op Collectie Nederland; zie de <a href="${OVERLEG}">overlegpagina</a>.</p>`
+      <p class="tip">Gaat het om de RCE-Kunstcollectie? Die komt via de Linked Data Voorziening van de RCE op CN.nl 2.0. Embedden mag volgens het EU-recht, maar het contract met Pictoright, dat loopt tot 2030, verbiedt het voor deze beelden; CN.nl mag dat pas als de afspraken zijn aangepast. Zie de <a href="${OVERLEG}">overlegpagina</a>.</p>`
   },
   q5: {
     type: "q", phase: 2,

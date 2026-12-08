@@ -1,4 +1,5 @@
 <title>Hoe komt het beeld op Collectie Nederland?</title>
+<meta name="claude:search" content="Uitlegpagina voor een overleg tussen techniek en juridisch over CollectieNederland.nl. Schetsen tonen embedden, framen, eigen thumbnails en hosten naast elkaar, met een checklist voor embedden, de keten via het NDE-datasetregister, de freeze en de route van de RCE-Kunstcollectie via de Linked Data Voorziening. Met begrippen en de antwoorden uit het overleg.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +84,7 @@ section { display: grid; gap: 18px; }
 }
 .cn-summary h2 { font-size: 1.35rem; font-weight: 600; }
 .cn-summary ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.cn-summary .naming { font-size: .93rem; padding: 8px 12px; border-radius: 8px; background: var(--surface); }
 
 /* Checklist */
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 86ch; }
@@ -171,6 +173,10 @@ section { display: grid; gap: 18px; }
 }
 .open h3 { font-size: 1rem; font-weight: 600; color: var(--warn); }
 .open ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.open.ok { border-color: var(--ok); background: var(--ok-soft); }
+.open.ok h3 { color: var(--ok); }
+.open.stop { border-color: var(--stop); background: var(--stop-soft); }
+.open.stop h3 { color: var(--stop); }
 
 /* Begrippen */
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
@@ -199,13 +205,15 @@ a { color: var(--accent); }
   </header>
 
   <section class="cn-summary" aria-labelledby="cn-h">
-    <h2 id="cn-h">Zo werkt CollectieNederland.nl (CN.nl)</h2>
+    <h2 id="cn-h">Zo werkt Collectie Nederland nieuw (CN.nl 2.0)</h2>
+    <p class="naming"><strong>Afspraak:</strong> Collectie Nederland (CN.nl 1.0) is de huidige, oude site. Collectie Nederland nieuw (CN.nl 2.0) is de nieuwe. Staat er op deze pagina alleen CN.nl, dan gaat het om CN.nl 2.0.</p>
     <ul>
       <li><strong>CN.nl embedt</strong>, ook de kleine versies. De beelden komen rechtstreeks van de bronhouder.</li>
       <li><strong>CN.nl slaat geen beelden op</strong>: geen kopieën, geen eigen thumbnails.</li>
       <li><strong>Bevroren records verwijzen naar de bronhouder.</strong> Ook daar is het embedden.</li>
-      <li><strong>Beelden op de MediaManager worden niet omgezet.</strong></li>
-      <li><strong>De RCE-Kunstcollectie komt via de Linked Data Voorziening van de RCE.</strong> Die route wordt nog juridisch getoetst; zie verderop.</li>
+      <li><strong>De MediaManager stopt.</strong> Van de records die daar beelden hebben, wordt de metadata omgezet. Of CN.nl 2.0 bij die records nog beelden toont, wordt nagevraagd.</li>
+      <li><strong>De RCE-Kunstcollectie komt via de Linked Data Voorziening van de RCE.</strong> Embedden mag volgens het EU-recht, maar het contract met Pictoright (tot 2030) verbiedt het; zie verderop.</li>
+      <li><strong>CN.nl 2.0 gaat voor de zomer van 2027 live</strong> en vervangt de huidige CN.nl 1.0.</li>
     </ul>
   </section>
 
@@ -223,7 +231,7 @@ a { color: var(--accent); }
       <p>Embedden is de enige route voor CN.nl. Dit zijn de voorwaarden. Voor een concreet werk loop je ze door in de <a href="https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM">keuzehulp</a>.</p>
     </div>
     <ul class="checklist">
-      <li><span>De bronhouder toont het beeld ook vrij toegankelijk op de eigen website, niet achter een inlog en niet alleen voor CN.nl.</span><span class="src">Rapport · stroomschema vraag 2</span></li>
+      <li><span>De bronhouder toont het beeld ook vrij toegankelijk op de eigen website, niet achter een inlog en niet alleen voor CN.nl. Zo bereikt CN.nl geen nieuw publiek.</span><span class="src">HvJ EU, Svensson (C-466/12) · stroomschema vraag 2</span></li>
       <li><span>De bronhouder heeft geen technische maatregel tegen embedden genomen. CN.nl omzeilt er nooit een.</span><span class="src">HvJ EU, VG Bild-Kunst (C-392/19)</span></li>
       <li><span>Er is geen afspraak met Pictoright of de rechthebbende die embedden verbiedt.</span><span class="src">Q&amp;A antwoord 14</span></li>
       <li><span>De bronhouder bevestigt in de aansluitovereenkomst dat CN.nl mag embedden.</span><span class="src">Rapport, addendum · Q&amp;A antwoord 14</span></li>
@@ -247,7 +255,7 @@ a { color: var(--accent); }
       <div class="verdict yes">
         <span class="big">Ja</span>
         <h3>Juridisch</h3>
-        <p>Embedden is alleen geen nieuwe openbaarmaking als het werk al vrij en rechtmatig op het open internet staat. Staat het bestand er alleen voor CN.nl, of achter een inlog, dan bereik je een nieuw publiek en is toestemming van de rechthebbende nodig.</p>
+        <p>Embedden is alleen geen nieuwe openbaarmaking als het werk al vrij en rechtmatig op het open internet staat. Staat het bestand er alleen voor CN.nl, of achter een inlog, dan bereik je een nieuw publiek en is toestemming van de rechthebbende nodig (HvJ EU, Svensson, C-466/12).</p>
       </div>
     </div>
     <p class="takeaway">Dat iets technisch werkt, zegt niets over de juridische route. Daarom vraagt het <a href="https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM">stroomschema in de keuzehulp</a>: <strong>toont de bronhouder het werk zelf ook op diens eigen website?</strong></p>
@@ -265,21 +273,22 @@ a { color: var(--accent); }
       <li><strong>Record met beeld-URL</strong><span>Per object een MediaObject met de URL van het beeld en, volgens SCHEMA-AP-NDE, een verplichte licentie. De waarden staan in de RCE-thesaurus <a href="https://data.cultureelerfgoed.nl/rights.html">Rechtenstatus en gebruiksrechten</a>.</span></li>
       <li><strong>Browser van de bezoeker</strong><span>Haalt het beeld via die URL bij de bronhouder op. Dat is embedden.</span></li>
     </ol>
-    <div class="open">
-      <h3>Nog open</h3>
-      <p>Art. 2.2 lid 2 Rbr verplicht beheerders aan te sluiten op “het geautomatiseerde systeem van de minister”. Is dat het datasetregister, CN.nl, of de combinatie? Dat is geen technische vraag, maar het antwoord bepaalt wat de aansluitplicht inhoudt.</p>
+    <div class="open ok">
+      <h3>Het systeem van de minister: datasetregister en CN.nl samen</h3>
+      <p>Art. 2.2 lid 2 Rbr verplicht beheerders aan te sluiten op “het geautomatiseerde systeem van de minister”. Volgens de toelichting koppelt dat systeem de registraties van verschillende beheerders, en maakt het ze online toegankelijk en doorzoekbaar via één platform voor een groot publiek. Het koppelen doet het NDE-datasetregister; het platform is CN.nl. Samen vormen ze het systeem. Wie op CN.nl getoond wil worden, moet dus kunnen aansluiten op het datasetregister.</p>
+      <p>Het gaat om de geautomatiseerde registratie, niet om digitale kopieën van fysieke registraties. Hosten hoort daar niet bij.</p>
     </div>
   </section>
 
   <section aria-labelledby="freeze-h">
     <div class="sec-head">
       <h2 id="freeze-h">De freeze</h2>
-      <p>Voor bronhouders die hun collectie (nog) niet als Linked Data via het datasetregister kunnen leveren.</p>
+      <p>CN.nl 1.0 is de huidige site; CN.nl 2.0 is de nieuwe, die voor de zomer van 2027 live gaat. De freeze is voor bronhouders die hun collectie (nog) niet als Linked Data via het datasetregister kunnen leveren: hun data gaat van 1.0 naar 2.0.</p>
     </div>
     <ol class="chain">
-      <li><strong>Huidige data</strong><span>De records zoals ze nu op CN.nl staan.</span></li>
+      <li><strong>Data op CN.nl 1.0</strong><span>De records zoals ze nu op de huidige site staan.</span></li>
       <li><strong>Eenmalige omzetting</strong><span>RCE zet de data om naar het nieuwe datamodel, inclusief normalisatie van het rechtenveld.</span></li>
-      <li><strong>Statische dataset</strong><span>Blijft staan tot uiterlijk 2030, of tot de bronhouder zelf via het register levert.</span></li>
+      <li><strong>Statische dataset op CN.nl 2.0</strong><span>Blijft staan tot uiterlijk 2030, of tot de bronhouder zelf via het register levert.</span></li>
       <li><strong>Beeld bij de bronhouder</strong><span>Het bevroren record verwijst naar een URL bij de bronhouder. Dat is embedden: RCE slaat geen beelden op.</span></li>
     </ol>
     <div class="open">
@@ -287,8 +296,10 @@ a { color: var(--accent); }
       <p>Bevroren records volgen de bron maar half. Haalt een bronhouder een beeld weg, dan verdwijnt het ook op CN.nl, want het record verwijst ernaar. Past de bronhouder de rechten aan, dan verandert het bevroren record niet mee. Een record verwijderen na een melding moet RCE dan zelf regelen; dat raakt de plicht uit de DSA om prompt te handelen. Volgens de Q&A bij het rapport volstaat voor deze bronhouders een brief die uitlegt wat de freeze technisch doet.</p>
     </div>
     <div class="open">
-      <h3>Nog open</h3>
-      <p>Beelden die op de MediaManager staan, worden niet omgezet. Wat toont CN.nl bij de records van die bronhouders?</p>
+      <h3>De MediaManager: wat staat vast en wat nog niet</h3>
+      <p><strong>Wat het is.</strong> De MediaManager is de beeldopslag bij de leverancier van CN.nl 1.0. Een deel van de bronhouders heeft geen eigen beeldserver; hun beelden staan daar. CN.nl 1.0 toont die beelden dus vanaf eigen opslag: dat is hosten.</p>
+      <p><strong>Wat vaststaat.</strong> De MediaManager stopt. Van deze records wordt de metadata omgezet naar CN.nl 2.0. Beelden worden nooit omgezet naar linked open data.</p>
+      <p><strong>Nog navragen bij het team.</strong> Toont CN.nl 2.0 bij deze records nog een beeld, en zo ja, waarvandaan? Komen de beelden ergens anders bij de RCE of een leverancier te staan, dan is dat weer hosten en is toestemming nodig. Staan ze nergens meer, dan toont CN.nl 2.0 alleen de beschrijving.</p>
     </div>
   </section>
 
@@ -301,7 +312,7 @@ a { color: var(--accent); }
       <li><strong>Axiell Collections</strong><span>Het beheersysteem van de Kunstcollectie. Hieruit komen de beschrijvingen.</span></li>
       <li><strong>Linked Data Voorziening (LDV)</strong><span>De RCE publiceert de openbare Kunstcollectie-data als open data, zonder inlog. Bij elk object staat de URI van de afbeelding; de LDV toont beschrijving en afbeelding samen.</span></li>
       <li><strong>NDE-datasetregister</strong><span>De RCE meldt de dataset aan. CN.nl vindt hem hier.</span></li>
-      <li><strong>CN.nl</strong><span>Embedt de afbeelding vanaf dezelfde RCE-URI. Er wordt geen kopie gemaakt.</span></li>
+      <li><strong>CN.nl</strong><span>Embedt de afbeelding vanaf dezelfde RCE-URI, zonder kopie. Dat mag pas als de afspraken met Pictoright zijn aangepast; zie hieronder.</span></li>
     </ol>
     <p class="takeaway">De afbeeldingen blijven in het beeldarchief (DAM) van de RCE staan, met hun huidige publieke URI’s. Voor de bezoeker kan zichtbaar worden gemaakt dat het beeld van de RCE komt.</p>
     <div class="split">
@@ -314,15 +325,23 @@ a { color: var(--accent); }
         <p>De collectie wordt op één plek gepubliceerd, op dezelfde manier als andere RCE-collecties. De route is technisch al ingericht en wordt automatisch bijgewerkt. Er is geen maatwerk van een leverancier nodig.</p>
       </div>
     </div>
-    <div class="open">
-      <h3>Ter toetsing</h3>
-      <p>De vragen:</p>
+    <div class="open stop">
+      <h3>Embedden mag, maar niet van Pictoright</h3>
+      <p><strong>Volgens het EU-recht mag embedden</strong>, zolang er geen nieuw publiek wordt bereikt (HvJ EU, Svensson, C-466/12). <strong>Het contract met Pictoright verbiedt het</strong>, en dat contract loopt tot 2030. Het legt de RCE voor de Kunstcollectie-beelden twee verplichtingen op:</p>
       <ul>
-        <li>Geldt de publicatie via de LDV als openbaarmaking door de RCE, zodat CN.nl de beelden daarna mag embedden?</li>
-        <li>Hoe maakt CN.nl voor de bezoeker duidelijk dat het beeld van de RCE komt?</li>
-        <li>Moet onderscheid worden gemaakt tussen het auteursrecht op het werk, de rechten op de afbeelding en de technische manier van beschikbaar stellen?</li>
+        <li>de RCE toont de werken alleen online op een manier die reproductie verhindert, waaronder insluiten op een andere website (art. 7.4);</li>
+        <li>de RCE spant zich maximaal in om te voorkomen dat de werken op een andere website worden ingesloten of geframed op een manier waarbij voor bezoekers niet direct duidelijk is dat die website ze niet host (art. 7.8).</li>
       </ul>
+      <p>De route via de LDV aanleggen mag wel. CN.nl mag de beelden daar alleen niet ophalen en embedden, tot deze bepalingen met Pictoright zijn opengebroken.</p>
     </div>
+    <ol class="questions">
+      <li><span class="q">Geldt de publicatie via de LDV als openbaarmaking door de RCE, zodat CN.nl de beelden daarna mag embedden?</span>
+        <span class="a"><span class="chip tone-stop">Nog niet</span> De overeenkomst met Pictoright verbiedt dat de Kunstcollectie-beelden worden geëmbed. Eerst moeten de bepalingen worden aangepast.</span></li>
+      <li><span class="q">Hoe maakt CN.nl voor de bezoeker duidelijk dat het beeld van de RCE komt?</span>
+        <span class="a"><span class="chip tone-ok">Beantwoord</span> Met een bronvermelding bij het beeld.</span></li>
+      <li><span class="q">Moet onderscheid worden gemaakt tussen het auteursrecht op het werk, de rechten op de afbeelding en de technische manier van beschikbaar stellen?</span>
+        <span class="a"><span class="chip tone-ok">Beantwoord</span> Voor embedden telt vooral dat het werk eerst rechtmatig openbaar is gemaakt en dat er geen nieuw publiek wordt bereikt.</span></li>
+    </ol>
   </section>
 
   <section aria-labelledby="terms-h">
@@ -347,6 +366,10 @@ a { color: var(--accent); }
           <tr><td>Rbr</td><td>Regeling beheer rijkscollectie en subsidiëring museale instellingen: de regeling met nadere regels bij de Erfgoedwet</td><td>Gaat over registratie en beheer, niet over online tonen</td></tr>
           <tr><td>DSA</td><td>Digital Services Act; art. 6 geeft een hoster onder voorwaarden vrijstelling van aansprakelijkheid</td><td>Geldt alleen als RCE prompt handelt na een melding</td></tr>
           <tr><td>Notice and action</td><td>Voorheen notice and takedown: een hoster moet meldingen van illegale inhoud makkelijk kunnen ontvangen en daarop handelen (art. 16 DSA)</td><td>Geldt ook voor bevroren data</td></tr>
+          <tr><td>Collectie Nederland (CN.nl 1.0)</td><td>De huidige, oude site</td><td>Verdwijnt als CN.nl 2.0 live gaat</td></tr>
+          <tr><td>Collectie Nederland nieuw (CN.nl 2.0)</td><td>De nieuwe site, live voor de zomer van 2027. Haalt de data op via het NDE-datasetregister en embedt de beelden bij de bronhouder</td><td>“Collectie Nederland” zonder versie is dubbelzinnig</td></tr>
+          <tr><td>Freeze</td><td>Eenmalige omzetting voor bronhouders die (nog) niet via het datasetregister leveren. Hun records van CN.nl 1.0 gaan naar het nieuwe datamodel en staan als statische, bevroren dataset op CN.nl 2.0, tot uiterlijk 2030 of tot de bronhouder zelf levert</td><td>Bevroren data volgt de bron niet: past de bronhouder de rechten aan, dan verandert het record niet mee</td></tr>
+          <tr><td>MediaManager</td><td>De beeldopslag bij de leverancier van CN.nl 1.0, waar beelden van een deel van de bronhouders staan</td><td>Stopt. Wat CN.nl 2.0 bij die records toont, wordt nagevraagd</td></tr>
         </tbody>
       </table>
     </div>
@@ -355,19 +378,19 @@ a { color: var(--accent); }
   <section aria-labelledby="q-h">
     <div class="sec-head">
       <h2 id="q-h">Vragen uit het overleg</h2>
-      <p>Vier van de zes zijn (deels) beantwoord.</p>
+      <p>Vijf van de zes zijn (deels) beantwoord; drie helemaal.</p>
     </div>
     <ol class="questions">
       <li><span class="q">Toont het nieuwe CN.nl eigen thumbnails, of embedt het ook de kleine versies bij de bronhouder?</span>
         <span class="a"><span class="chip tone-ok">Beantwoord</span> CN.nl embedt, ook de kleine versies. Er komen geen eigen thumbnails.</span></li>
       <li><span class="q">Worden beelden uit de MediaManager overgezet, en zo ja, voor welke collecties?</span>
-        <span class="a"><span class="chip tone-ok">Beantwoord</span> Nee, beelden op de MediaManager worden niet omgezet. Nog open: wat CN.nl dan bij die records toont.</span></li>
+        <span class="a"><span class="chip tone-warn">Deels</span> De MediaManager stopt en de beelden worden niet omgezet naar linked open data; de metadata wel. Of CN.nl 2.0 bij die records nog beelden toont, wordt nagevraagd bij het team.</span></li>
       <li><span class="q">Verwijzen bevroren records naar beelden bij de bronhouder, of naar kopieën?</span>
         <span class="a"><span class="chip tone-ok">Beantwoord</span> Naar de beelden bij de bronhouder. Dat is embedden.</span></li>
       <li><span class="q">Hoe verwerkt CN.nl een melding van inbreuk, ook voor bevroren data?</span>
         <span class="a"><span class="chip tone-warn">Nog open</span></span></li>
       <li><span class="q">Welk onderdeel is “het systeem van de minister” uit de Rbr?</span>
-        <span class="a"><span class="chip tone-warn">Nog open</span></span></li>
+        <span class="a"><span class="chip tone-ok">Beantwoord</span> Het NDE-datasetregister en CN.nl samen: het register koppelt, CN.nl maakt toegankelijk en doorzoekbaar.</span></li>
       <li><span class="q">Wie beheert het datasetregister, en wat zeggen de voorwaarden daarvan over rechten?</span>
         <span class="a"><span class="chip tone-warn">Deels</span> NDE beheert het <a href="https://datasetregister.netwerkdigitaalerfgoed.nl/">datasetregister</a>. Wat de voorwaarden over rechten zeggen, is nog open.</span></li>
     </ol>
@@ -375,7 +398,7 @@ a { color: var(--accent); }
 
   <footer>
     <p>Mag een concreet werk getoond worden? Loop dan de keuzehulp door: <a href="https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM">Mag het op Collectie Nederland?</a></p>
-    <p>Gebaseerd op het rapport ‘Auteursrecht x CollectieNederland’, de Q&A bij dat rapport, de Begrippenlijst auteursrecht en aanverwante rechten, en de Erfgoedwet en de Regeling beheer rijkscollectie en subsidiëring museale instellingen (Rbr). De antwoorden over embedden, de MediaManager, de freeze en het datasetregister komen uit het overleg van 24 november 2026.</p>
+    <p>Gebaseerd op het rapport ‘Auteursrecht x CollectieNederland’, de Q&A bij dat rapport, de Begrippenlijst auteursrecht en aanverwante rechten, en de Erfgoedwet en de Regeling beheer rijkscollectie en subsidiëring museale instellingen (Rbr). De antwoorden komen uit de overleggen van 24 november en 8 december 2026.</p>
   </footer>
 </div>
 

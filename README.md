@@ -53,7 +53,8 @@ De signalen voor het rechtenveld noemen de juiste waarde met de URI uit de thesa
 | `index.html` | De keuzehulp voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
 | `beeldroutes.html` | Bron van de overlegpagina ‘Hoe komt het beeld op Collectie Nederland?’: embedden, framen, thumbnails en hosten naast elkaar, met het NDE-datasetregister en de freeze. |
 | `beeldroutes/index.html` | De overlegpagina voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
-| `maak-index.py` | Zet het HTML-skelet om de bronbestanden heen en schrijft de Pages-versies. De pagina's linken naar elkaar via hun claude.ai-adres; het script maakt daar op GitHub Pages lokale links van (`ARTIFACTS`). |
+| `maak-index.py` | Zet het HTML-skelet om de bronbestanden heen en schrijft de Pages-versies. De pagina's linken naar elkaar via hun claude.ai-adres; het script maakt daar op GitHub Pages lokale links van (`ARTIFACTS`). Daarnaast schrijft het in `build/artifact/` complete documenten met de claude.ai-links, om als artifact te publiceren. |
+| `build/` | Gemaakt door `maak-index.py`; staat niet in git. |
 | `.gitignore` | Houdt de originele brondocumenten (`*.pdf`, `*.docx`) buiten de repository. |
 
 ## Inhoud aanpassen

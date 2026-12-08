@@ -1,3 +1,6 @@
 # Originele brondocumenten (rapport en stroomdiagram) niet publiceren
 *.pdf
 *.docx
+
+# Artifact-versies, gemaakt door maak-index.py
+build/
