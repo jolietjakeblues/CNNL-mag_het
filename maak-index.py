@@ -1,7 +1,9 @@
-"""Maak de GitHub Pages-versies uit de bronbestanden van de Claude-artifacts.
+"""Maak de GitHub Pages-versies en de artifact-versies uit de bronbestanden.
 
-De bronbestanden missen bewust het HTML-skelet, omdat het artifact dat zelf toevoegt.
-Dit script zet het skelet en een kleine basisreset eromheen.
+De bronbestanden missen bewust het HTML-skelet. Dit script zet het skelet en een
+kleine basisreset eromheen, en schrijft twee versies van elke pagina:
+- de GitHub Pages-versie, met lokale links tussen de pagina's;
+- de artifact-versie in build/artifact/, met de claude.ai-links, om te publiceren.
 
 Gebruik:  python maak-index.py
 """
@@ -27,6 +29,8 @@ ARTIFACTS = {
     "https://claude.ai/artifact/82Pj6LJuopa5X38inneiat": "beeldroutes/index.html",
 }
 
+ARTIFACT_MAP = HIER / "build" / "artifact"
+
 
 def lokale_link(van, naar):
     """Relatief pad van het ene Pages-bestand naar het andere, zonder 'index.html'."""
@@ -36,14 +40,14 @@ def lokale_link(van, naar):
 
 
 RESET = """
-/* Basisreset (op claude.ai voegt het artifact-skelet dit zelf toe) */
+/* Basisreset */
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 """
 
-HEAD = """<!doctype html>
+HEAD = """<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -51,16 +55,26 @@ HEAD = """<!doctype html>
 <meta name="description" content="{beschrijving}">
 """
 
+
+def document(head, body, beschrijving):
+    return HEAD.format(beschrijving=beschrijving) + head + "</style>\n</head>\n<body>\n" + body.rstrip() + "\n</body>\n</html>\n"
+
+
+def schrijf(pad, tekst):
+    pad.parent.mkdir(parents=True, exist_ok=True)
+    pad.write_text(tekst, encoding="utf-8", newline="\n")
+
+
 for bron, (doel, beschrijving) in PAGINAS.items():
     src = (HIER / bron).read_text(encoding="utf-8")
     head, body = src.split("</style>\n", 1)
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
     head = head.replace("<style>\n", "<style>" + RESET, 1)
-    for url, naar in ARTIFACTS.items():
-        body = body.replace(url, lokale_link(doel, naar))
 
-    out = HEAD.format(beschrijving=beschrijving) + head + "</style>\n</head>\n<body>\n" + body.rstrip() + "\n</body>\n</html>\n"
-    pad = HIER / doel
-    pad.parent.mkdir(parents=True, exist_ok=True)
-    pad.write_text(out, encoding="utf-8", newline="\n")
-    print(f"{doel} bijgewerkt")
+    schrijf(ARTIFACT_MAP / bron, document(head, body, beschrijving))
+
+    pages_body = body
+    for url, naar in ARTIFACTS.items():
+        pages_body = pages_body.replace(url, lokale_link(doel, naar))
+    schrijf(HIER / doel, document(head, pages_body, beschrijving))
+    print(f"{doel} en build/artifact/{bron} bijgewerkt")
