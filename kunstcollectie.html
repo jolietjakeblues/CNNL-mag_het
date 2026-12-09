@@ -1,0 +1,275 @@
+<title>Kunstcollectie op CN.nl 2.0</title>
+<meta name="claude:search" content="Uitlegpagina met twee stroomschema's over de RCE-Kunstcollectie op Collectie Nederland nieuw (CN.nl 2.0). Het eerste schema toont de route van de bezoeker via de oude en de nieuwe beeldbank, het tweede de route van de gegevens van Axiell Collections via de Linked Data Voorziening en het NDE-datasetregister, met de beelden uit de DAM. Met toelichting en open punten over de afspraken met Pictoright.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: zusterpagina van de overlegpagina; twee brede schema's onder elkaar, met toelichting en open punten */
+:root {
+  --paper: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #15213a;
+  --muted: #586379;
+  --line: #d6dce6;
+  --line-strong: #9aa6b8;
+  --accent: #2443a6;
+  --accent-soft: #e5eaf9;
+  --on-accent: #ffffff;
+  --ok: #1d7646;
+  --ok-soft: #e2f1e8;
+  --warn: #9a5b06;
+  --warn-soft: #fbeed6;
+  --stop: #b0261d;
+  --stop-soft: #fbe3e1;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e131b; --surface: #161d28; --ink: #e5eaf2; --muted: #9ba6b8;
+    --line: #2a3443; --line-strong: #56637a; --accent: #8fa7ff; --accent-soft: #1c2641;
+    --on-accent: #0e131b; --ok: #62cf95; --ok-soft: #13271c; --warn: #f0b55c;
+    --warn-soft: #2b2213; --stop: #ff8b81; --stop-soft: #2d1716; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e131b; --surface: #161d28; --ink: #e5eaf2; --muted: #9ba6b8;
+  --line: #2a3443; --line-strong: #56637a; --accent: #8fa7ff; --accent-soft: #1c2641;
+  --on-accent: #0e131b; --ok: #62cf95; --ok-soft: #13271c; --warn: #f0b55c;
+  --warn-soft: #2b2213; --stop: #ff8b81; --stop-soft: #2d1716; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 56px;
+  display: grid; gap: 44px;
+}
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+p { margin: 0; }
+a { color: var(--accent); }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.intro { display: grid; gap: 14px; max-width: 760px; }
+.intro h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); font-weight: 700; letter-spacing: -.01em; }
+.intro p { color: var(--muted); font-size: 1.075rem; max-width: 62ch; }
+
+.status {
+  border: 1.5px solid var(--stop); background: var(--stop-soft); border-radius: 12px;
+  padding: 14px 16px; display: grid; gap: 6px; max-width: 80ch;
+}
+.status h2 { font-size: 1.05rem; font-weight: 600; color: var(--stop); }
+
+section { display: grid; gap: 16px; }
+.sec-head { display: grid; gap: 6px; max-width: 72ch; }
+.sec-head h2 { font-size: 1.55rem; font-weight: 600; }
+.sec-head p { color: var(--muted); }
+
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; }
+.fig svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 26px; height: 0; border-top: 2px solid var(--accent); }
+.legend i.dash { border-top-style: dashed; border-color: var(--line-strong); }
+.legend i.ok { border-color: var(--ok); }
+.legend i.stop { border-top-style: dashed; border-color: var(--stop); }
+
+/* Schema's */
+.d .lane { fill: var(--paper); }
+.d .lane-t { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.d .n rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+.d .n text { font-family: var(--f-body); font-size: 13px; fill: var(--ink); }
+.d .n .t1 { font-weight: 600; }
+.d .n .t2 { font-size: 11.5px; fill: var(--muted); }
+.d .n.old rect { stroke-dasharray: 4 3; }
+.d .n.old text { fill: var(--muted); }
+.d .n.acc rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.d .n.ok rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.6; }
+.d .n.stop rect { fill: var(--stop-soft); stroke: var(--stop); stroke-width: 1.6; }
+.d .n.prop rect { stroke: var(--warn); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.d .e { fill: none; stroke: var(--accent); stroke-width: 2; }
+.d .e.old { stroke: var(--line-strong); }
+.d .e.dash { stroke: var(--line-strong); stroke-dasharray: 6 4; }
+.d .e.ok { stroke: var(--ok); }
+.d .e.stop { stroke: var(--stop); stroke-dasharray: 6 4; }
+.d .el {
+  font-family: var(--f-body); font-size: 11.5px; fill: var(--ink);
+  paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round;
+}
+.d .el.in-lane { stroke: var(--paper); }
+.d .el.ok { fill: var(--ok); font-weight: 600; }
+.d .el.stop { fill: var(--stop); font-weight: 600; }
+.d .mk-acc { fill: var(--accent); } .d .mk-old { fill: var(--line-strong); }
+.d .mk-ok { fill: var(--ok); } .d .mk-stop { fill: var(--stop); }
+
+/* Toelichting */
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 86ch; }
+.notes li {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.notes li::before {
+  content: ""; width: 18px; height: 18px; margin-top: 3px; border-radius: 5px;
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(var(--accent), var(--accent)) center / 8px 8px no-repeat;
+}
+.open {
+  border: 1.5px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 14px 16px;
+  display: grid; gap: 8px; max-width: 80ch;
+}
+.open h3 { font-size: 1rem; font-weight: 600; color: var(--warn); }
+.open ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; max-width: 80ch; display: grid; gap: 6px; }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">RCE-Kunstcollectie · Collectie Nederland nieuw</span>
+    <h1>Hoe komt de RCE-Kunstcollectie op CN.nl 2.0?</h1>
+    <p>Twee schema’s: de route van de bezoeker en de route van de gegevens. Samen laten ze zien wat de knop in de nieuwe beeldbank doet, en waar de beelden vandaan komen.</p>
+  </header>
+
+  <div class="status" role="note">
+    <h2>Stand van zaken: embedden mag, maar niet van Pictoright</h2>
+    <p>Volgens het EU-recht mag CN.nl 2.0 de beelden embedden. Het contract met Pictoright verbiedt dat voor beschermde werken. Werken in het publiek domein vallen er niet onder.</p>
+  </div>
+
+  <section aria-labelledby="bez-h">
+    <div class="sec-head">
+      <h2 id="bez-h">De route van de bezoeker</h2>
+      <p>Nu bekijkt de bezoeker de Kunstcollectie in de oude beeldbank. Straks biedt de nieuwe beeldbank een knop die meteen de Kunstcollectie in CN.nl 2.0 opent, met het filter al ingesteld. De bezoeker hoeft niet opnieuw te zoeken.</p>
+    </div>
+    <div class="fig"><svg class="d" id="d-bezoeker" viewBox="0 0 960 330" role="img" aria-label="Bezoekersroute: nu via de oude beeldbank, straks via een knop in de nieuwe beeldbank naar CN.nl 2.0"></svg></div>
+    <div class="legend">
+      <span><i></i>route van de bezoeker</span>
+      <span><i class="dash"></i>oude route</span>
+      <span>Oranje stippelrand: voorstel, nog te bevestigen</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="geg-h">
+    <div class="sec-head">
+      <h2 id="geg-h">De route van de gegevens</h2>
+      <p>De beschrijvingen gaan van Axiell Collections via de Linked Data Voorziening (LDV) naar CN.nl 2.0. De beelden blijven in de DAM, het RCE-beeldarchief, en worden niet gekopieerd.</p>
+    </div>
+    <div class="fig"><svg class="d" id="d-gegevens" viewBox="0 0 960 360" role="img" aria-label="Gegevensroute: Axiell Collections naar LDV naar NDE-datasetregister en CN.nl 2.0; beelden uit de DAM"></svg></div>
+    <div class="legend">
+      <span><i></i>gegevens</span>
+      <span><i class="dash"></i>vindbaar maken</span>
+      <span><i class="ok"></i>publiek domein: embedden mag</span>
+      <span><i class="stop"></i>beschermd: niet embedden</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="toel-h">
+    <div class="sec-head"><h2 id="toel-h">Toelichting</h2></div>
+    <ul class="notes">
+      <li><span>Het NDE-datasetregister maakt de dataset vindbaar. CN.nl 2.0 haalt de gegevens zelf bij de LDV op.</span></li>
+      <li><span>De nieuwe beeldbank biedt alleen een ingang. De knop vraagt geen extra import van de Kunstcollectie in de beeldbank.</span></li>
+      <li><span>De beelden blijven in de DAM. Werken in het publiek domein kan CN.nl 2.0 embedden; beschermde werken niet, zolang het contract met Pictoright dat verbiedt. Die toont CN.nl 2.0 voorlopig zonder beeld.</span></li>
+    </ul>
+  </section>
+
+  <div class="open">
+    <h3>Nog na te vragen</h3>
+    <ol>
+      <li>Komt de knop in de nieuwe beeldbank er, en leidt die naar de Kunstcollectie in CN.nl 2.0?</li>
+      <li>Mag de LDV de beschermde beelden zelf openbaar tonen? De route via de LDV aanleggen mag; het tonen is nog niet uitdrukkelijk bevestigd.</li>
+      <li>Wanneer en hoe worden de bepalingen in het contract met Pictoright aangepast?</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Overzicht van alle pagina’s en de stand van zaken: <a href="https://claude.ai/artifact/7TESsFsJLE21mKETGqLRGg">Auteursrecht op CN.nl 2.0</a></p>
+    <p>Hoort bij <a href="https://claude.ai/artifact/82Pj6LJuopa5X38inneiat">Hoe komt het beeld op Collectie Nederland?</a> en de keuzehulp <a href="https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM">Mag het op Collectie Nederland?</a></p>
+    <p>Gebaseerd op het memo over de ontsluiting van de RCE-Kunstcollectie en de reacties van Juridische Zaken en de projectleiding van december 2026. CN.nl 2.0 is Collectie Nederland nieuw; CN.nl 1.0 de huidige site.</p>
+  </footer>
+</div>
+
+<script>
+{
+  // Eén kleine tekenfunctie voor beide schema's: dozen met regels tekst, pijlen als lijnstukken
+  const NS = "http://www.w3.org/2000/svg";
+  const MARK = { acc: "mk-acc", old: "mk-old", dash: "mk-old", ok: "mk-ok", stop: "mk-stop" };
+
+  function draw(svg, { lanes = [], nodes, edges }) {
+    const id = svg.id;
+    const markers = Object.entries({ acc: 1, old: 1, ok: 1, stop: 1 }).map(([k]) =>
+      `<marker id="${id}-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="${MARK[k]}" d="M0 0 10 5 0 10z"/></marker>`).join("");
+    const lanesSvg = lanes.map((l) =>
+      `<rect class="lane" x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="10"/><text class="lane-t" x="${l.x + 12}" y="${l.y + 20}">${l.t}</text>`).join("");
+    const edgesSvg = edges.map((e) => {
+      const d = "M" + e.pts.map((p) => p.join(" ")).join(" L");
+      const mk = e.cls === "dash" ? "old" : (e.cls || "acc");
+      const lbl = e.label ? `<text class="el ${e.cls || ""} ${e.inLane ? "in-lane" : ""}" x="${e.label[0]}" y="${e.label[1]}" text-anchor="${e.label[3] || "middle"}">${e.label[2]}</text>` : "";
+      return `<path class="e ${e.cls || ""}" d="${d}" marker-end="url(#${id}-${mk})"/>${lbl}`;
+    }).join("");
+    const nodesSvg = nodes.map((n) => {
+      const lines = n.t.length;
+      const top = n.y + n.h / 2 - (lines - 1) * 8.5 + 4.5;
+      const tx = n.t.map((t, i) => `<text class="${i === 0 ? "t1" : "t2"}" x="${n.x + n.w / 2}" y="${top + i * 17}" text-anchor="middle">${t}</text>`).join("");
+      return `<g class="n ${n.cls || ""}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="9"/>${tx}</g>`;
+    }).join("");
+    svg.innerHTML = `<defs>${markers}</defs>${lanesSvg}${edgesSvg}${nodesSvg}`;
+  }
+
+  // Bezoekersroute: twee banen onder elkaar
+  const H = 54, W = 150, mid = (n) => n.y + H / 2;
+  const b = {
+    a: { x: 24, y: 48, w: W, h: H, t: ["Bezoeker"], cls: "old" },
+    b: { x: 230, y: 48, w: W, h: H, t: ["Oude beeldbank"], cls: "old" },
+    c: { x: 436, y: 48, w: 190, h: H, t: ["Kunstcollectie", "met beeld"], cls: "old" },
+    d: { x: 24, y: 210, w: W, h: H, t: ["Bezoeker"] },
+    e: { x: 210, y: 210, w: W, h: H, t: ["Nieuwe beeldbank"] },
+    f: { x: 396, y: 210, w: 170, h: H, t: ["Knop", "Bekijk de Kunstcollectie"], cls: "prop" },
+    g: { x: 602, y: 210, w: 150, h: H, t: ["CN.nl 2.0", "filter: RCE-Kunstcollectie"], cls: "acc" },
+    h1: { x: 790, y: 168, w: 150, h: H, t: ["Publiek domein", "met beeld"], cls: "ok" },
+    h2: { x: 790, y: 252, w: 150, h: H, t: ["Beschermd", "voorlopig zonder beeld"], cls: "stop" }
+  };
+  const right = (n) => [n.x + n.w, mid(n)], left = (n) => [n.x - 3, mid(n)];
+  draw(document.getElementById("d-bezoeker"), {
+    lanes: [
+      { x: 8, y: 8, w: 944, h: 116, t: "Nu: oude beeldbank" },
+      { x: 8, y: 140, w: 944, h: 182, t: "Straks: nieuwe beeldbank" }
+    ],
+    nodes: Object.values(b),
+    edges: [
+      { pts: [right(b.a), left(b.b)], cls: "old" },
+      { pts: [right(b.b), left(b.c)], cls: "old" },
+      { pts: [right(b.d), left(b.e)] },
+      { pts: [right(b.e), left(b.f)] },
+      { pts: [right(b.f), left(b.g)] },
+      { pts: [right(b.g), [771, mid(b.g)], [771, mid(b.h1)], left(b.h1)], cls: "ok" },
+      { pts: [right(b.g), [771, mid(b.g)], [771, mid(b.h2)], left(b.h2)], cls: "stop" }
+    ]
+  });
+
+  // Gegevensroute
+  const g = {
+    ax: { x: 24, y: 36, w: 170, h: 60, t: ["Axiell Collections", "collectiebeschrijvingen"] },
+    ldv: { x: 270, y: 36, w: 180, h: 60, t: ["LDV", "metadata en beeld-URI’s"] },
+    reg: { x: 566, y: 36, w: 180, h: 60, t: ["NDE-datasetregister"] },
+    cn: { x: 740, y: 150, w: 196, h: 70, t: ["CN.nl 2.0", "Collectie Nederland nieuw"], cls: "acc" },
+    dam: { x: 270, y: 262, w: 180, h: 70, t: ["DAM", "RCE-beeldarchief", "beeldbestanden"] }
+  };
+  const gm = (n) => n.y + n.h / 2;
+  draw(document.getElementById("d-gegevens"), {
+    nodes: Object.values(g),
+    edges: [
+      { pts: [[g.ax.x + g.ax.w, gm(g.ax)], [g.ldv.x - 3, gm(g.ldv)]], label: [232, gm(g.ax) - 8, "publiceren"] },
+      { pts: [[g.ldv.x + g.ldv.w, gm(g.ldv)], [g.reg.x - 3, gm(g.reg)]], label: [(g.ldv.x + g.ldv.w + g.reg.x) / 2, gm(g.ldv) - 8, "dataset aanmelden"] },
+      { pts: [[g.reg.x + g.reg.w, gm(g.reg)], [838, gm(g.reg)], [838, g.cn.y - 3]], cls: "dash", label: [846, 120, "vindbaar maken", "start"] },
+      { pts: [[410, g.ldv.y + g.ldv.h], [410, 185], [g.cn.x - 3, 185]], label: [575, 178, "metadata ophalen"] },
+      { pts: [[320, g.dam.y], [320, g.ldv.y + g.ldv.h + 3]], label: [312, 182, "beeld via bron-URI", "end"] },
+      { pts: [[g.dam.x + g.dam.w, 282], [790, 282], [790, g.cn.y + g.cn.h + 3]], cls: "ok", label: [600, 275, "publiek domein: embedden mag"] },
+      { pts: [[g.dam.x + g.dam.w, 314], [890, 314], [890, g.cn.y + g.cn.h + 3]], cls: "stop", label: [620, 307, "beschermd: niet embedden (contract Pictoright)"] }
+    ]
+  });
+}
+</script>

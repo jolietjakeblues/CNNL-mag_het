@@ -1,6 +1,17 @@
-# Mag het op Collectie Nederland?
+# Auteursrecht op CN.nl 2.0
 
-Klikbare keuzehulp bij de vraag: *mag ik dit werk op CollectieNederland.nl tonen?*
+Vier pagina’s over beelden en auteursrecht op Collectie Nederland nieuw (CN.nl 2.0):
+
+| Pagina | Op GitHub Pages | Waarvoor |
+| --- | --- | --- |
+| Auteursrecht op CN.nl 2.0 | `/` | Startpagina: de drie pagina’s hieronder en de stand van zaken per onderwerp |
+| Mag het op Collectie Nederland? | `/keuzehulp/` | Klikbare keuzehulp voor een concreet werk |
+| Hoe komt het beeld op Collectie Nederland? | `/beeldroutes/` | Uitleg over embedden, framen, thumbnails en hosten, het datasetregister en de freeze |
+| Kunstcollectie op CN.nl 2.0 | `/kunstcollectie/` | Schema’s van de route van de bezoeker en de route van de gegevens |
+
+Afspraak over namen: Collectie Nederland (CN.nl 1.0) is de huidige, oude site; Collectie Nederland nieuw (CN.nl 2.0) is de nieuwe.
+
+## De keuzehulp
 
 De keuzehulp volgt het stroomdiagram van de RCE en de toelichting uit het rapport ‘Auteursrecht x CollectieNederland’, de Q&A bij dat rapport, de Begrippenlijst auteursrecht en aanverwante rechten, en de Erfgoedwet en de Regeling beheer rijkscollectie en subsidiëring museale instellingen (Rbr). Daarna krijg je een uitkomst met de reden, de vervolgstappen en eventuele signalen over het rechtenveld.
 
@@ -49,20 +60,26 @@ De signalen voor het rechtenveld noemen de juiste waarde met de URI uit de thesa
 
 | Bestand | Doel |
 | --- | --- |
-| `keuzehulp.html` | Bron van de keuzehulp. Hieruit wordt ook het Claude-artifact op claude.ai gepubliceerd; dat voegt zelf het HTML-skelet toe. |
-| `index.html` | De keuzehulp voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
+| `start.html` | Bron van de startpagina ‘Auteursrecht op CN.nl 2.0’. |
+| `index.html` | De startpagina voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
+| `keuzehulp.html` | Bron van de keuzehulp. |
+| `keuzehulp/index.html` | De keuzehulp voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
 | `beeldroutes.html` | Bron van de overlegpagina ‘Hoe komt het beeld op Collectie Nederland?’: embedden, framen, thumbnails en hosten naast elkaar, met het NDE-datasetregister en de freeze. |
 | `beeldroutes/index.html` | De overlegpagina voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
+| `kunstcollectie.html` | Bron van de pagina ‘Kunstcollectie op CN.nl 2.0’: twee schema’s, de route van de bezoeker en de route van de gegevens. |
+| `kunstcollectie/index.html` | Die pagina voor GitHub Pages, gemaakt door `maak-index.py`. Pas dit bestand niet met de hand aan. |
 | `maak-index.py` | Zet het HTML-skelet om de bronbestanden heen en schrijft de Pages-versies. De pagina's linken naar elkaar via hun claude.ai-adres; het script maakt daar op GitHub Pages lokale links van (`ARTIFACTS`). Daarnaast schrijft het in `build/artifact/` complete documenten met de claude.ai-links, om als artifact te publiceren. |
 | `build/` | Gemaakt door `maak-index.py`; staat niet in git. |
 | `.gitignore` | Houdt de originele brondocumenten (`*.pdf`, `*.docx`) buiten de repository. |
 
 ## Inhoud aanpassen
 
-1. Pas het bronbestand aan, nooit de Pages-versie.
+1. Pas het bronbestand aan, nooit de Pages-versie. De bronbestanden missen bewust het HTML-skelet; dat zet het script eromheen.
+   - In `start.html` staat de stand van zaken als gewone HTML; werk die bij als er iets besloten wordt.
    - In `keuzehulp.html` staan de vragen, uitleg en uitkomsten in het object `N` bovenaan het script, de rechtenstatements in `RS` en de ligging van de pijlen in het schema in `EDGES`.
    - In `beeldroutes.html` staan de vier routes in `ROUTES` onderaan de pagina; de rest is gewone HTML.
-2. Voer het script uit; het werkt beide Pages-versies bij:
+   - In `kunstcollectie.html` staan de dozen en pijlen van beide schema’s onderaan het script, met hun coördinaten.
+2. Voer het script uit; het werkt alle Pages- en artifact-versies bij:
 
    ```bash
    python maak-index.py
@@ -70,7 +87,7 @@ De signalen voor het rechtenveld noemen de juiste waarde met de URI uit de thesa
 
 ## Lokaal bekijken
 
-Open `index.html` of `beeldroutes/index.html` in een browser. Op GitHub Pages staat de overlegpagina onder `/beeldroutes/`. De lettertypen komen van Google Fonts. Zonder internetverbinding valt de pagina terug op systeemlettertypen.
+Open `index.html` in een browser; van daaruit kom je bij de andere pagina’s. De lettertypen komen van Google Fonts. Zonder internetverbinding valt de pagina terug op systeemlettertypen.
 
 ## Publiceren op GitHub Pages
 
