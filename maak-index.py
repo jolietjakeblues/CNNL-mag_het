@@ -13,20 +13,30 @@ HIER = Path(__file__).parent
 
 # bronbestand -> (Pages-bestand, beschrijving)
 PAGINAS = {
-    "keuzehulp.html": (
+    "start.html": (
         "index.html",
+        "Startpagina: auteursrecht en beelden op Collectie Nederland nieuw (CN.nl 2.0), met keuzehulp, uitleg en stand van zaken.",
+    ),
+    "keuzehulp.html": (
+        "keuzehulp/index.html",
         "Keuzehulp: mag een auteursrechtelijk beschermd werk getoond worden op Collectie Nederland?",
     ),
     "beeldroutes.html": (
         "beeldroutes/index.html",
         "Embedden, framen, thumbnails en hosten naast elkaar, met het NDE-datasetregister en de freeze.",
     ),
+    "kunstcollectie.html": (
+        "kunstcollectie/index.html",
+        "De RCE-Kunstcollectie op CN.nl 2.0: de route van de bezoeker en de route van de gegevens.",
+    ),
 }
 
 # Artifact-links tussen de pagina's, met het pad naar de Pages-versie vanuit elk Pages-bestand
 ARTIFACTS = {
-    "https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM": "index.html",
+    "https://claude.ai/artifact/7TESsFsJLE21mKETGqLRGg": "index.html",
+    "https://claude.ai/artifact/F1HRxLwFM1q3NXegzsKrrM": "keuzehulp/index.html",
     "https://claude.ai/artifact/82Pj6LJuopa5X38inneiat": "beeldroutes/index.html",
+    "https://claude.ai/artifact/1yie75NMAUoYt6LSYjuU8u": "kunstcollectie/index.html",
 }
 
 ARTIFACT_MAP = HIER / "build" / "artifact"

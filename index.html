@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Keuzehulp: mag een auteursrechtelijk beschermd werk getoond worden op Collectie Nederland?">
-<title>Mag het op Collectie Nederland?</title>
-<meta name="claude:search" content="Klikbare keuzehulp en beslisboom over auteursrecht: mag een beschermd werk op CollectieNederland.nl getoond worden? Je beantwoordt vragen over het rechtenveld, de rechtenstatus en de manier van tonen (embedden, thumbnails, hosten) en krijgt een uitkomst met reden en vervolgstappen. Met een klikbaar stroomschema, een vertaaltabel van rights statements en een begrippenlijst.">
+<meta name="description" content="Startpagina: auteursrecht en beelden op Collectie Nederland nieuw (CN.nl 2.0), met keuzehulp, uitleg en stand van zaken.">
+<title>Auteursrecht op CN.nl 2.0</title>
+<meta name="claude:search" content="Startpagina die alles over auteursrecht en beelden op Collectie Nederland nieuw (CN.nl 2.0) samenbrengt. Met links naar de keuzehulp, de overlegpagina over embedden en hosten, en de pagina over de RCE-Kunstcollectie, plus de stand van zaken per onderwerp (besloten, voorlopig, open) en de bronnen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -15,7 +15,7 @@
 body { margin: 0; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
-/* Layout: één vraag tegelijk links, je route rechts, daaronder het hele stroomschema als klikbare kaart */
+/* Layout: startpagina van de reeks; drie ingangen, daaronder de stand van zaken en de bronnen */
 :root {
   --paper: #f3f5f8;
   --surface: #ffffff;
@@ -52,1070 +52,127 @@ img { max-width: 100%; }
 }
 
 * { box-sizing: border-box; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--f-body);
-  font-size: 16px;
-  line-height: 1.55;
-}
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
 .wrap {
-  max-width: 1160px;
-  margin: 0 auto;
+  max-width: 1160px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 36px 56px;
-  display: grid;
-  gap: 40px;
+  display: grid; gap: 44px;
 }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.12; }
 p { margin: 0; }
-code { font-family: var(--f-mono); font-size: .88em; padding: 1px 5px; border-radius: 4px; background: var(--paper); border: 1px solid var(--line); }
-button { font: inherit; color: inherit; }
 a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-.eyebrow {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
+.intro { display: grid; gap: 14px; max-width: 780px; }
+.intro h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -.01em; }
+.intro p { color: var(--muted); font-size: 1.1rem; max-width: 64ch; }
+.naming { font-size: .95rem; color: var(--ink); padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); max-width: 80ch; }
+
+/* Drie ingangen */
+.doors { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.door {
+  display: grid; gap: 10px; align-content: start; min-width: 0;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 22px;
+  color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
 }
+.door:hover, .door:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.door .kind { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.door h2 { font-size: 1.35rem; font-weight: 600; }
+.door p { color: var(--muted); font-size: .96rem; }
+.door .go { font-weight: 600; color: var(--accent); }
 
-/* Kop */
-.intro { display: grid; gap: 16px; max-width: 760px; }
-.intro h1 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 700; letter-spacing: -.01em; }
-.intro p { color: var(--muted); font-size: 1.075rem; max-width: 62ch; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+/* Stand van zaken */
+section { display: grid; gap: 16px; }
+.sec-head { display: grid; gap: 6px; max-width: 72ch; }
+.sec-head h2 { font-size: 1.55rem; font-weight: 600; }
+.sec-head p { color: var(--muted); }
+.state { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 92ch; }
+.state li {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.state strong { display: block; }
+.state .txt { color: var(--muted); font-size: .95rem; }
+.state .txt strong { color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+@media (max-width: 560px) { .state li { grid-template-columns: minmax(0, 1fr); } }
 .chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 12px 4px 10px; border-radius: 999px;
-  font-size: 13px; font-weight: 600; border: 1px solid transparent; white-space: nowrap;
+  justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
 }
-.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .tone-ok { color: var(--ok); background: var(--ok-soft); }
 .tone-warn { color: var(--warn); background: var(--warn-soft); }
 .tone-stop { color: var(--stop); background: var(--stop-soft); }
 
-/* Werkruimte */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 24px;
-  align-items: start;
-}
-@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-
-.stage {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: clamp(20px, 3.5vw, 36px);
-  display: grid;
-  gap: 24px;
-  min-width: 0;
-  animation: rise .22s ease-out;
-}
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-
-.progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.phases { display: flex; gap: 6px; }
-.phase {
-  font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
-  white-space: nowrap;
-}
-@media (max-width: 560px) { .phase .long { display: none; } }
-.phase.done { border-color: var(--accent); color: var(--accent); }
-.phase.now { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-
-.stage h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; outline: none; }
-
-.context {
-  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px;
-  padding: 12px 14px; border-radius: 10px;
-  background: var(--accent-soft); color: var(--ink); font-size: .95rem;
-}
-.context::before {
-  content: "i"; width: 20px; height: 20px; border-radius: 50%;
-  display: grid; place-items: center; margin-top: 1px;
-  font-family: var(--f-mono); font-size: 12px; font-weight: 500;
-  background: var(--accent); color: var(--on-accent);
-}
-
-.answers { display: grid; gap: 12px; }
-.answer {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  text-align: left;
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: border-color .15s, background-color .15s, transform .15s;
-}
-.answer:hover { border-color: var(--accent); background: var(--accent-soft); }
-.answer:active { transform: translateY(1px); }
-.answer .key {
-  width: 30px; height: 30px; border-radius: 8px;
-  display: grid; place-items: center;
-  font-family: var(--f-mono); font-size: 14px; font-weight: 500;
-  border: 1px solid var(--line-strong); color: var(--muted);
-}
-.answer:hover .key { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.answer .lbl { font-weight: 600; font-size: 1.05rem; display: block; }
-.answer .hint { color: var(--muted); font-size: .92rem; display: block; margin-top: 2px; }
-.answer svg { color: var(--line-strong); transition: color .15s, transform .15s; }
-.answer:hover svg { color: var(--accent); transform: translateX(3px); }
-
-.help {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-}
-.help summary {
-  cursor: pointer; font-weight: 600; list-style: none;
-  display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
-}
-.help summary::-webkit-details-marker { display: none; }
-.help summary::before {
-  content: "+"; font-family: var(--f-mono); width: 20px; height: 20px;
-  display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 13px;
-}
-.help[open] summary::before { content: "−"; }
-.help-body { display: grid; gap: 10px; margin-top: 12px; max-width: 68ch; color: var(--ink); }
-.help-body .tip {
-  font-size: .93rem; color: var(--muted);
-  padding-left: 12px; border-left: 2px solid var(--line-strong);
-}
-
-.nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 16px; border-radius: 10px;
-  border: 1px solid var(--line-strong); background: var(--surface);
-  font-weight: 600; font-size: .95rem; cursor: pointer;
-}
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.btn.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
-.btn[disabled] { opacity: .4; cursor: default; }
-.kbd-hint { font-size: 13px; color: var(--muted); margin-left: auto; }
-.kbd-hint kbd {
-  font-family: var(--f-mono); font-size: 12px; padding: 1px 6px;
-  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
-}
-@media (max-width: 600px) { .kbd-hint { display: none; } }
-
-/* Uitkomst als museumlabel */
-.stamp {
-  justify-self: start;
-  font-family: var(--f-mono); font-weight: 500; font-size: 13px;
-  letter-spacing: .1em; text-transform: uppercase;
-  padding: 6px 12px; border-radius: 6px;
-  border: 1.5px solid currentColor;
-}
-.label-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface); color: var(--ink);
-}
-.label-card .bar { height: 6px; }
-.label-card.tone-ok .bar { background: var(--ok); }
-.label-card.tone-warn .bar { background: var(--warn); }
-.label-card.tone-stop .bar { background: var(--stop); }
-.meta { display: grid; margin: 0; padding: 4px 18px; }
-.meta div {
-  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px;
-  padding: 10px 0; border-bottom: 1px dashed var(--line);
-}
-.meta div:last-child { border-bottom: 0; }
-.meta dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
-.meta dd { margin: 0; font-weight: 500; }
-@media (max-width: 520px) { .meta div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-
-.signals {
-  border: 1.5px solid var(--warn); background: var(--warn-soft); color: var(--ink);
-  border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px;
-}
-.signals h3 { font-size: 1rem; font-weight: 600; color: var(--warn); }
-.signals ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-.signals .basis { font-size: .88rem; color: var(--muted); }
-
-.why h3, .next h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
-.why p { max-width: 68ch; }
-.next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.next li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; max-width: 70ch; }
-.next li::before {
-  content: ""; width: 18px; height: 18px; margin-top: 3px; border-radius: 5px;
-  border: 1.5px solid var(--accent);
-  background: linear-gradient(var(--accent), var(--accent)) center / 8px 8px no-repeat;
-}
-.copied { font-size: 14px; color: var(--ok); font-weight: 600; }
-#copy-fallback {
-  width: 100%; min-height: 160px; font-family: var(--f-mono); font-size: 13px;
-  border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px;
-  background: var(--paper); color: var(--ink);
-}
-
-/* Route */
-.route {
-  position: sticky; top: calc(16px + env(safe-area-inset-top, 0px));
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-  padding: 20px; display: grid; gap: 14px; min-width: 0;
-}
-.route h2 { font-size: 1.15rem; font-weight: 600; }
-.route ol { list-style: none; margin: 0; padding: 0; display: grid; }
-.route li { position: relative; padding-left: 22px; }
-.route li::before {
-  content: ""; position: absolute; left: 4px; top: 8px; bottom: -8px;
-  width: 2px; background: var(--line);
-}
-.route li:last-child::before { display: none; }
-.route li::after {
-  content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px;
-  border-radius: 50%; background: var(--accent);
-}
-.route li.end::after { background: var(--surface); border: 2px solid var(--accent); }
-.route li.end.tone-ok::after { border-color: var(--ok); background: var(--ok); }
-.route li.end.tone-warn::after { border-color: var(--warn); background: var(--warn); }
-.route li.end.tone-stop::after { border-color: var(--stop); background: var(--stop); }
-.route li.end.tone-ok, .route li.end.tone-warn, .route li.end.tone-stop { background: none; }
-.route li.divider { padding: 4px 0 10px 22px; }
-.route li.divider::after { display: none; }
-.route li.divider span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.route-step {
-  display: block; width: 100%; text-align: left; background: none; border: 0;
-  padding: 2px 6px 14px; border-radius: 8px; cursor: pointer;
-}
-.route-step:hover { background: var(--accent-soft); }
-.route-step .q, .route-now .q { display: block; font-size: 13px; color: var(--muted); }
-.route-step .a { display: block; font-weight: 600; font-size: 14.5px; }
-.route-now { padding: 0 6px 4px; }
-.route-now .a { display: block; font-weight: 700; font-size: 14.5px; }
-
-/* Schema */
-.schema, .statements, .terms { display: grid; gap: 14px; }
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
-.section-head h2, .terms h2 { font-size: 1.5rem; font-weight: 600; }
-.section-head p { color: var(--muted); font-size: .95rem; max-width: 62ch; }
-.map-wrap {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-  overflow-x: auto; padding: 12px;
-}
-.map-wrap svg { display: block; width: 100%; min-width: 780px; height: auto; }
-.map .band { fill: var(--paper); }
-.map .bandlabel {
-  font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted);
-}
-.map .edge { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
-.map .edge.taken { stroke: var(--accent); stroke-width: 3; }
-.map .elabel {
-  font-family: var(--f-body); font-size: 12px; fill: var(--muted);
-  paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round;
-}
-.map .elabel.in-band { stroke: var(--paper); }
-.map .elabel.taken { fill: var(--accent); font-weight: 700; }
-.map .mk-default { fill: var(--line-strong); }
-.map .mk-taken { fill: var(--accent); }
-.map .node { cursor: pointer; }
-.map .node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; transition: fill .15s; }
-.map .node text { font-family: var(--f-body); font-size: 13px; fill: var(--ink); }
-.map .node:hover rect, .map .node:focus-visible rect { fill: var(--accent-soft); stroke: var(--accent); }
-.map .node:focus { outline: none; }
-.map .node:focus-visible rect { stroke-width: 3; }
-.map .node.on-path rect { stroke: var(--accent); stroke-width: 2; }
-.map .node.current rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
-.map .node.leaf.tone-ok rect { fill: var(--ok-soft); stroke: var(--ok); }
-.map .node.leaf.tone-warn rect { fill: var(--warn-soft); stroke: var(--warn); }
-.map .node.leaf.tone-stop rect { fill: var(--stop-soft); stroke: var(--stop); }
-.map .node.leaf text { font-weight: 600; }
-.map .node.leaf.current rect { stroke-width: 3.5; }
-.map .node.root-q text { font-weight: 600; }
-
-/* Vertaaltabel */
-.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.rs { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .94rem; }
-.rs th {
-  text-align: left; font-family: var(--f-mono); font-size: 11px; font-weight: 500;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-  padding: 12px 14px; border-bottom: 1px solid var(--line-strong);
-}
-.rs td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.rs tr:last-child td { border-bottom: 0; }
-.rs .label { display: block; font-weight: 600; }
-.rs .codes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; }
-.rs .code { font-family: var(--f-mono); font-size: 13px; font-weight: 500; white-space: nowrap; }
-.rs .not-eu {
-  display: inline-block; margin-top: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em;
-  padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted);
-}
-.rs .name { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-.rs .group td { background: var(--paper); font-weight: 700; font-family: var(--f-display); font-size: 1rem; }
-.rs .group .sub { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: .9rem; }
-.rs .start {
-  background: none; border: 1px solid var(--line-strong); border-radius: 8px;
-  padding: 5px 10px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
-}
-.rs .start:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Begrippen */
-.terms dl {
-  margin: 0; display: grid; gap: 0 32px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-}
-.terms dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
-.terms dt { font-weight: 700; margin-bottom: 4px; }
-.terms dd { margin: 0; color: var(--muted); font-size: .95rem; }
-
-footer {
-  border-top: 1px solid var(--line); padding-top: 18px;
-  color: var(--muted); font-size: 14px; display: grid; gap: 6px; max-width: 80ch;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+.sources { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--muted); max-width: 86ch; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; max-width: 80ch; }
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="intro">
-    <span class="eyebrow">Auteursrecht · CollectieNederland.nl</span>
-    <h1>Mag ik dit werk op Collectie Nederland tonen?</h1>
-    <p>Bepaal eerst om welke rechten het gaat en wat er in het rechtenveld staat. Daarna volg je het stroomdiagram van de RCE over hoe je het werk toont. Je krijgt een uitkomst met de reden en wat je daarna doet.</p>
-    <div class="legend" aria-label="Mogelijke uitkomsten">
-      <span class="chip tone-ok">Mag, of zeer laag risico</span>
-      <span class="chip tone-warn">Eerst controleren</span>
-      <span class="chip tone-stop">Mag niet</span>
-    </div>
+    <span class="eyebrow">Collectie Nederland nieuw · auteursrecht</span>
+    <h1>Auteursrecht op CN.nl 2.0</h1>
+    <p>Alles over beelden en auteursrecht op Collectie Nederland nieuw op één plek: een keuzehulp voor een concreet werk, de uitleg over hoe beelden op het platform komen, en de route van de RCE-Kunstcollectie.</p>
+    <p class="naming"><strong>Afspraak:</strong> Collectie Nederland (CN.nl 1.0) is de huidige, oude site. Collectie Nederland nieuw (CN.nl 2.0) is de nieuwe, die voor de zomer van 2027 live gaat.</p>
   </header>
 
-  <main class="layout">
-    <section id="stage" class="stage" aria-live="polite"></section>
-    <aside class="route" aria-labelledby="route-h">
-      <h2 id="route-h">Jouw route</h2>
-      <div id="route"></div>
-      <div class="nav-row">
-        <button class="btn" id="back-btn" type="button">← Stap terug</button>
-        <button class="btn" id="reset-btn" type="button">Opnieuw</button>
-      </div>
-    </aside>
-  </main>
+  <nav class="doors" aria-label="Pagina's">
+    <a class="door" href="keuzehulp/">
+      <span class="kind">Keuzehulp</span>
+      <h2>Mag het op Collectie Nederland?</h2>
+      <p>Beantwoord een paar vragen over het rechtenveld, de rechtenstatus en de manier van tonen, en krijg een uitkomst met de reden en wat je daarna doet.</p>
+      <span class="go">Naar de keuzehulp →</span>
+    </a>
+    <a class="door" href="beeldroutes/">
+      <span class="kind">Uitleg</span>
+      <h2>Hoe komt het beeld op Collectie Nederland?</h2>
+      <p>Embedden, framen, thumbnails en hosten naast elkaar, met de checklist voor embedden, het NDE-datasetregister, de freeze, de begrippen en de antwoorden uit het overleg.</p>
+      <span class="go">Naar de uitleg →</span>
+    </a>
+    <a class="door" href="kunstcollectie/">
+      <span class="kind">Schema’s</span>
+      <h2>Kunstcollectie op CN.nl 2.0</h2>
+      <p>De route van de bezoeker en de route van de gegevens voor de RCE-Kunstcollectie, van Axiell Collections via de LDV naar CN.nl 2.0.</p>
+      <span class="go">Naar de schema’s →</span>
+    </a>
+  </nav>
 
-  <section class="schema" aria-labelledby="schema-h">
-    <div class="section-head">
-      <h2 id="schema-h">Het hele stroomschema</h2>
-      <p>Klik op een vraag of uitkomst om er direct naartoe te gaan. Jouw route is blauw gemarkeerd. Het grijze vlak bovenaan is de aanvulling over rechten; daaronder staat het stroomdiagram van de RCE.</p>
+  <section aria-labelledby="state-h">
+    <div class="sec-head">
+      <h2 id="state-h">Stand van zaken</h2>
+      <p>Wat besloten is, wat voorlopig geldt en wat nog openstaat.</p>
     </div>
-    <div class="map-wrap"><div id="map"></div></div>
+    <ul class="state">
+      <li><span class="chip tone-ok">Besloten</span><span class="txt"><strong>CN.nl 2.0 embedt</strong>De beelden komen rechtstreeks van de bronhouder, ook de kleine versies. CN.nl 2.0 slaat geen kopieën of eigen thumbnails op.</span></li>
+      <li><span class="chip tone-ok">Besloten</span><span class="txt"><strong>Het systeem van de minister</strong>Voor de Rbr vormen het NDE-datasetregister en CN.nl 2.0 samen één systeem; ze zijn niet los van elkaar te zien.</span></li>
+      <li><span class="chip tone-ok">Besloten</span><span class="txt"><strong>Freeze</strong>Bronhouders die nog niet via het datasetregister leveren, gaan als bevroren dataset van CN.nl 1.0 naar CN.nl 2.0. Die records verwijzen naar de beelden bij de bronhouder.</span></li>
+      <li><span class="chip tone-ok">Besloten</span><span class="txt"><strong>Meldingen van inbreuk</strong>Op elke objectpagina komt een meldknop. CN.nl streeft ernaar binnen 5 werkdagen te reageren en haalt records zo snel mogelijk offline.</span></li>
+      <li><span class="chip tone-warn">Voorlopig</span><span class="txt"><strong>MediaManager</strong>De beelden gaan naar verwachting niet mee naar CN.nl 2.0, omdat hosten juridisch een hoog risico is. De metadata gaat wel mee. Er is nog geen definitief besluit.</span></li>
+      <li><span class="chip tone-stop">Geblokkeerd</span><span class="txt"><strong>RCE-Kunstcollectie</strong>Komt via de Linked Data Voorziening. Embedden mag volgens het EU-recht, maar het contract met Pictoright verbiedt het voor beschermde werken. Werken in het publiek domein kunnen wel.</span></li>
+      <li><span class="chip tone-warn">Open</span><span class="txt"><strong>Nog na te vragen</strong>Komt de knop naar de Kunstcollectie in de nieuwe beeldbank? Mag de LDV de beschermde beelden zelf tonen? Wat zeggen de voorwaarden van het datasetregister over rechten?</span></li>
+    </ul>
   </section>
 
-  <section class="statements" aria-labelledby="rs-h">
-    <div class="section-head">
-      <h2 id="rs-h">Rechtenstatements vertaald</h2>
-      <p>Alle waarden uit de RCE-thesaurus <a href="https://data.cultureelerfgoed.nl/rights.html">Rechtenstatus en gebruiksrechten</a>, met de Nederlandse labels. Die thesaurus kan dienen als lijst met toegestane waarden voor het rechtenveld. De rechtenstatus zegt of een werk beschermd is; het gebruiksrecht zegt wat de rechthebbende toestaat. Klik op een code voor de officiële uitleg, of op ‘Start’ om de keuzehulp met die waarde te beginnen.</p>
-    </div>
-    <div class="table-wrap"><table class="rs" id="rs-table"></table></div>
-  </section>
-
-  <section class="terms" aria-labelledby="terms-h">
-    <h2 id="terms-h">Begrippen</h2>
-    <dl>
-      <div><dt>Werk</dt><dd>Het object zelf: het schilderij, beeld, boek of de foto in de collectie. In SCHEMA-AP-NDE het <code>CreativeWork</code>.</dd></div>
-      <div><dt>Reproductie</dt><dd>De afbeelding van het werk: een foto of scan. In SCHEMA-AP-NDE het <code>MediaObject</code>. Meestal hebben werk en reproductie dezelfde rechten, behalve bij foto’s van 3D-objecten.</dd></div>
-      <div><dt>Metadata</dt><dd>De beschrijvende gegevens. Die zijn vrijwel nooit auteursrechtelijk beschermd; het rapport adviseert ze onder CC0 te laten leveren.</dd></div>
-      <div><dt>Rechtenveld</dt><dd><code>edm:rights</code>, of de licentie op het MediaObject. Het zegt wat de bronhouder over de rechten opgeeft, maar verandert niets aan de aansprakelijkheid van RCE.</dd></div>
-      <div><dt>Embedden</dt><dd>Je plaatst een verwijzing naar het bronbestand. De browser van de bezoeker haalt het beeld rechtstreeks bij de bronhouder op. RCE slaat niets op.</dd></div>
-      <div><dt>Framen</dt><dd>Je toont een venster op de pagina van de bronhouder waar het werk op staat. Ook dan staat het werk niet op servers van RCE.</dd></div>
-      <div><dt>Hyperlink</dt><dd>Een gewone link naar de bron, zonder het werk te tonen. Linken naar rechtmatig online geplaatst materiaal mag vrijwel altijd.</dd></div>
-      <div><dt>Hosten</dt><dd>RCE heeft een kopie van de afbeelding op haar eigen server, of die van haar leverancier, en zet die online op CollectieNederland.nl. Het kopiëren en online zetten zijn auteursrechtelijke handelingen. Zonder toestemming is dat een inbreuk, en RCE is daar zelf volledig voor aansprakelijk.</dd></div>
-      <div><dt>Cachen</dt><dd>Een tijdelijke, ongewijzigde kopie voor een technisch proces, die daarna weer wordt gewist. Dat mag. Een cache om later aan bezoekers te tonen mag niet zonder afspraken.</dd></div>
-      <div><dt>Thumbnail</dt><dd>Een verkleinde kopie. Zelf thumbnails maken en opslaan is een bewerking en verveelvoudiging, dus toestemming nodig (HvJ EU, VG Bild-Kunst, C-392/19). Een thumbnail die bij het opvragen wordt gemaakt en daarna verdwijnt, is caching.</dd></div>
-      <div><dt>MediaManager</dt><dd>De beeldopslag bij de leverancier van CN.nl 1.0, waar beelden van een deel van de bronhouders staan. Die beelden gaan naar verwachting niet mee naar CN.nl 2.0. Beelden daaruit overzetten naar een eigen omgeving is een verveelvoudiging, en daarna host RCE ze.</dd></div>
-      <div><dt>CN.nl 1.0 en 2.0</dt><dd>Collectie Nederland (CN.nl 1.0) is de huidige, oude site. Collectie Nederland nieuw (CN.nl 2.0) is de nieuwe, die voor de zomer van 2027 live gaat en de beelden embedt.</dd></div>
-      <div><dt>Freeze</dt><dd>Eenmalige omzetting voor bronhouders die (nog) niet via het NDE-datasetregister leveren. Hun records van CN.nl 1.0 gaan naar het nieuwe datamodel en staan als bevroren dataset op CN.nl 2.0, tot uiterlijk 2030 of tot de bronhouder zelf levert.</dd></div>
-      <div><dt>Bronhouder</dt><dd>De instelling die de collectiegegevens en beelden levert, meestal via het NDE-datasetregister. Bij de rijkscollectie is dat ook de beheerder van de rijkscollectie.</dd></div>
-      <div><dt>Rechthebbende</dt><dd>De maker, diens erfgenamen, of wie de rechten heeft gekregen. Dat kan ook een vertegenwoordiger zijn, zoals Pictoright. Alleen de rechthebbende kan toestemming geven of een CC-licentie toekennen.</dd></div>
-      <div><dt>Collectieve beheersorganisatie</dt><dd>Een organisatie (CBO) die de rechten van een groep makers behartigt, licenties geeft en vergoedingen int. Voor beeldmakers is dat Pictoright.</dd></div>
-      <div><dt>Pictoright</dt><dd>De collectieve beheersorganisatie voor beeldmakers. Haar overeenkomsten met instellingen beperken of verbieden vaak het embedden door derden.</dd></div>
-      <div><dt>CC-licentie</dt><dd>Geeft actief toestemming om het werk te gebruiken en door te plaatsen, onder de voorwaarden van de licentie.</dd></div>
-      <div><dt>Rights Statement</dt><dd>Geeft de rechtenstatus aan die de bronhouder heeft meegegeven, bijvoorbeeld Auteursrechtelijk beschermd (InC). Het is een machineleesbare verklaring van RightsStatements.org, bedoeld voor als er geen CC-licentie gegeven kan worden. Er zijn er twaalf. Het geeft geen toestemming en verandert niets aan de aansprakelijkheid.</dd></div>
-      <div><dt>Rechtenstatus en gebruiksrecht</dt><dd>Twee verschillende dingen. De rechtenstatus zegt of een werk beschermd is (een rights statement of Publiek domein). Het gebruiksrecht zegt wat de rechthebbende toestaat (een CC-licentie of CC0). De RCE-thesaurus <a href="https://data.cultureelerfgoed.nl/rights.html">Rechtenstatus en gebruiksrechten</a> houdt ze apart.</dd></div>
-      <div><dt>CC0</dt><dd>Een verklaring waarmee de rechthebbende afstand doet van zijn rechten, voor zover de wet dat toelaat. Geen licentie. Het rapport raadt CC0 af voor museale collecties.</dd></div>
-      <div><dt>Public Domain Mark</dt><dd>Een markering voor werken die niet (meer) auteursrechtelijk beschermd zijn. Geen licentie: er is niemand die toestemming hoeft te geven.</dd></div>
-      <div><dt>Portretrecht</dt><dd>Staan er herkenbare personen op een foto, dan kunnen die zich soms tegen publicatie verzetten. Dat staat los van het auteursrecht.</dd></div>
-      <div><dt>Naburige rechten</dt><dd>Rechten van uitvoerende kunstenaars, zoals acteurs en muzikanten, op opnames van hun uitvoering. Die spelen bij geluid en video, naast het auteursrecht.</dd></div>
-      <div><dt>Erfgoedwet</dt><dd>De wet over het beheer van de rijkscollectie. Art. 2.2 vraagt de toegankelijkheid te bevorderen; dat is een inspanningsverplichting, geen plicht om alles online te tonen.</dd></div>
-      <div><dt>Rbr</dt><dd>Regeling beheer rijkscollectie en subsidiëring museale instellingen: de ministeriële regeling met nadere regels bij de Erfgoedwet. Art. 2.2 verplicht beheerders van de rijkscollectie hun registratie actueel te houden en aan te sluiten op het systeem van de minister. Dat systeem is het NDE-datasetregister samen met Collectie Nederland nieuw (CN.nl 2.0); voor de Rbr zijn die twee niet los van elkaar te zien.</dd></div>
-      <div><dt>DSA</dt><dd>Digital Services Act, de Europese verordening over online diensten. Art. 6 geeft een hoster vrijstelling van aansprakelijkheid onder voorwaarden, zoals prompt handelen na een melding.</dd></div>
-      <div><dt>Notice and action</dt><dd>Voorheen notice and takedown. Een hoster moet het makkelijk maken om illegale inhoud te melden (art. 16 DSA). Krijgt RCE een melding van inbreuk, dan moet het werk of de link onverwijld van het platform af. Op CN.nl 2.0 meld je via de knop op elke objectpagina; CN.nl streeft ernaar binnen 5 werkdagen te reageren en haalt het record zo snel mogelijk offline.</dd></div>
-    </dl>
+  <section aria-labelledby="src-h">
+    <div class="sec-head"><h2 id="src-h">Bronnen</h2></div>
+    <ul class="sources">
+      <li>Het rapport ‘Auteursrecht x CollectieNederland’, het stroomdiagram van de RCE en de Q&amp;A bij het rapport</li>
+      <li>De Begrippenlijst auteursrecht en aanverwante rechten</li>
+      <li>De RCE-thesaurus <a href="https://data.cultureelerfgoed.nl/rights.html">Rechtenstatus en gebruiksrechten</a></li>
+      <li>De Erfgoedwet en de Regeling beheer rijkscollectie en subsidiëring museale instellingen (Rbr)</li>
+      <li>Het memo over de ontsluiting van de RCE-Kunstcollectie</li>
+      <li>De overleggen van 24 november en 8 december 2026 en de reacties daarop</li>
+    </ul>
   </section>
 
   <footer>
-    <p>Gebaseerd op het stroomdiagram en het rapport ‘Auteursrecht x CollectieNederland’ (RCE), de Q&A bij dat rapport, de Begrippenlijst auteursrecht en aanverwante rechten, de RCE-thesaurus Rechtenstatus en gebruiksrechten, en de Erfgoedwet en de Regeling beheer rijkscollectie en subsidiëring museale instellingen (Rbr). Deel 1, over welke rechten het gaat en wat er in het rechtenveld staat, en de keuze voor eigen thumbnails zijn aanvullingen op het stroomdiagram.</p>
-    <p>Hoe embedden, framen, thumbnails en hosten technisch werken, en wat het NDE-datasetregister en de freeze doen: <a href="beeldroutes/">Hoe komt het beeld op Collectie Nederland?</a></p>
-    <p>De keuzehulp geeft richting bij de keuze. Twijfel je over een concreet werk, overleg dan met een jurist.</p>
+    <p>Deze pagina’s geven richting, maar zijn geen juridisch advies voor een concreet werk. Twijfel je, overleg dan met een jurist.</p>
   </footer>
 </div>
-
-<script>
-// Overlegpagina met schetsen van de routes; maak-index.py maakt hier op GitHub Pages een lokale link van
-const OVERLEG = "beeldroutes/";
-
-// Peiljaar voor publiek domein: auteursrecht loopt tot 1 januari, 70 jaar na het sterfjaar.
-const Y = new Date().getFullYear();
-const PD = Y - 71;
-
-// Waarom alleen de beschrijving tonen past binnen de Erfgoedwet
-const ERFGOEDWET = "Alleen de beschrijving tonen past binnen de Erfgoedwet. Art. 2.2 Erfgoedwet vraagt de toegankelijkheid te bevorderen; dat is een inspanningsverplichting, geen plicht om elk beeld online te tonen. De aansluitplicht uit art. 2.2 Rbr gaat over de registratie, niet over het tonen van afbeeldingen.";
-
-const N = {
-  // Deel 1: welke rechten, en wat staat er in het rechtenveld?
-  p1: {
-    type: "q", phase: 1,
-    q: "Wat staat er in het rechtenveld?",
-    map: ["Wat staat er in", "het rechtenveld?"], x: 500, y: 20, w: 230,
-    answers: [
-      { label: "Publiek domein", short: "publiek domein", to: "p2",
-        hint: "Publiek domein (PDM), of Niet auteursrechtelijk beschermd met een beperking (NoC-NC, NoC-OKLR, NoC-CR)." },
-      { label: "CC0 of een Creative Commons-licentie", short: "CC0 / CC", to: "p4",
-        hint: "CC0, CC BY, CC BY-SA, CC BY-NC of een van de andere CC-licenties." },
-      { label: "In Copyright", short: "In Copyright", to: "q1",
-        hint: "Auteursrechtelijk beschermd (InC), ook met een toevoeging zoals onderwijsgebruik of EU-weeswerk." },
-      { label: "Niet beoordeeld, onbekend of leeg", short: "onbekend", to: "p2",
-        hint: "Auteursrecht niet beoordeeld (CNE), Auteursrecht onbekend (UND), Geen bekend auteursrecht (NKC), alleen in de VS niet beschermd (NoC-US), of er staat niets." }
-    ],
-    help: `<p>Het rechtenveld (<code>edm:rights</code>, in SCHEMA-AP-NDE de licentie op het MediaObject) zegt wat de bronhouder over de rechten op de afbeelding opgeeft. Het verandert niets aan de aansprakelijkheid van RCE, maar het wijst je de weg.</p>
-      <p>De kwaliteit van dit veld is vaak laag. Daarom controleer je in de volgende stap of het klopt.</p>
-      <p class="tip">Twijfel je welk statement bij welke keuze hoort? Kijk in de tabel ‘Rechtenstatements vertaald’ onderaan de pagina. Alle waarden staan in de RCE-thesaurus <a href="https://data.cultureelerfgoed.nl/rights.html">Rechtenstatus en gebruiksrechten</a>.</p>`
-  },
-  p2: {
-    type: "q", phase: 1,
-    q: "Is het werk zelf nog auteursrechtelijk beschermd?",
-    map: ["Is het werk zelf", "nog beschermd?"], x: 250, y: 130, w: 210,
-    answers: [
-      { label: "Ja, het werk is nog beschermd", short: "ja", to: "q1",
-        hint: `De maker is na ${PD} overleden, of het anonieme werk is na ${PD} openbaar gemaakt.` },
-      { label: "Nee, het werk is publiek domein", short: "nee", to: "p3",
-        hint: `De maker is in of vóór ${PD} overleden.` },
-      { label: "Weet ik niet", short: "weet niet", to: "q1",
-        hint: "Maker of sterfjaar is onbekend. Je behandelt het werk dan als beschermd." }
-    ],
-    help: `<p>Het gaat hier om het werk: het schilderij, beeld, boek of de foto in de collectie. Niet om de afbeelding ervan; die komt in de volgende vraag.</p>
-      <p>Het auteursrecht loopt tot 1 januari, 70 jaar na het overlijden van de maker. In ${Y} is een werk vrij als de maker in of vóór ${PD} is overleden. Bij een anonieme maker of een organisatie telt het jaar van openbaarmaking: in of vóór ${PD}.</p>
-      <p class="tip">Kun je het niet vaststellen? Kies ‘Weet ik niet’. De keuzehulp behandelt het werk dan als beschermd.</p>`
-  },
-  p3: {
-    type: "q", phase: 1,
-    q: "Wat laat de afbeelding zien?",
-    map: ["Wat laat de", "afbeelding zien?"], x: 150, y: 240, w: 190,
-    answers: [
-      { label: "Een plat werk", short: "plat werk", to: "r_pd",
-        hint: "Schilderij, tekening, prent, kaart, document, of een foto die zelf het collectiestuk is." },
-      { label: "Een driedimensionaal object", short: "3D-object", to: "q1",
-        hint: "Beeld, vaas, meubel, gebouw of ander object. Je bepaalt verder de rechten van de fotograaf." }
-    ],
-    help: `<p>Een getrouwe foto of scan van een plat werk is geen eigen creatie. Is het werk publiek domein, dan is de afbeelding dat ook (art. 14 DSM-richtlijn).</p>
-      <p>Bij een foto van een driedimensionaal object maakt de fotograaf keuzes in licht, standpunt en compositie. Die foto kan een eigen auteursrecht hebben, ook als het object zelf vrij is. Het rapport noemt dit als uitzondering op de regel dat de reproductie dezelfde rechten heeft als het object.</p>`
-  },
-  p4: {
-    type: "q", phase: 1,
-    q: "Heeft de rechthebbende de licentie zelf gegeven?",
-    map: ["Licentie gegeven door", "de rechthebbende?"], x: 800, y: 130, w: 220,
-    answers: [
-      { label: "Ja, de licentie komt van de rechthebbende", short: "ja", to: "r_cc",
-        hint: "De bronhouder is zelf rechthebbende, of heeft de licentie van de maker gekregen." },
-      { label: "Nee, of dat weet ik niet", short: "nee / twijfel", to: "q1",
-        hint: "Bijvoorbeeld als dc:rights een andere partij noemt dan de bronhouder." }
-    ],
-    help: `<p>Alleen de rechthebbende mag een Creative Commons-licentie of CC0-verklaring toekennen. Een bronhouder die zelf geen rechthebbende is, kan dat niet.</p>
-      <p>Vergelijk het rechtenveld met <code>dc:rights</code>, de vermelding van de rechthebbende. Noemt die een commerciële fotograaf of bekende kunstenaar, dan is de licentie waarschijnlijk niet geldig. Het rapport noemt de werken van Ed van der Elsken als voorbeeld.</p>`
-  },
-
-  // Deel 2: het stroomdiagram van de RCE
-  q1: {
-    type: "q", phase: 2,
-    q: "Hoe ga je het werk tonen?",
-    note: "Collectie Nederland nieuw (CN.nl 2.0) embedt, ook de kleine versies. De andere keuzes zijn er voor de volledigheid.",
-    map: ["Hoe ga je het", "werk tonen?"], x: 640, y: 420, w: 200,
-    answers: [
-      { label: "Ik ga het werk embedden of framen", short: "embedden / framen", to: "q2",
-        hint: "Het bestand blijft bij de bronhouder. De browser van de bezoeker haalt het daar op." },
-      { label: "Ik embed het beeld, maar sla eigen thumbnails op", short: "eigen thumbnails", to: "q5", jumpLast: true,
-        hint: "Het grote beeld komt van de bronhouder, de verkleinde versies staan op een server van RCE." },
-      { label: "Ik host het zelf", short: "zelf hosten", to: "q5",
-        hint: "Er komt een kopie op een server van RCE. Ook beelden overzetten uit de MediaManager naar een eigen omgeving is hosten." }
-    ],
-    help: `<p><strong>Embedden en framen:</strong> het werk staat niet op servers van RCE. De bezoeker haalt het rechtstreeks bij de bronhouder op, dus RCE verricht zelf geen auteursrechtelijke handeling.</p>
-      <p><strong>Eigen thumbnails:</strong> een verkleinde kopie maken en opslaan is verveelvoudiging en bewerking, ook als je het grote beeld embedt (HvJ EU, VG Bild-Kunst, C-392/19). Volgens de Q&A bij het rapport is dit het grootste risico: één probleem raakt meteen alle thumbnails.</p>
-      <p><strong>Hosten:</strong> RCE maakt een kopie en zet die online. Dat is verveelvoudiging en openbaarmaking, waarvoor toestemming nodig is.</p>
-      <p class="tip">Kort cachen tijdens een technisch proces, waarna het bestand weer verdwijnt, telt niet als hosten. Een thumbnail die op het moment van opvragen wordt gemaakt en daarna weer verdwijnt, ook niet.</p>
-      <p class="tip">Hoe de vier manieren technisch werken, staat in schetsen op <a href="${OVERLEG}">Hoe komt het beeld op Collectie Nederland?</a></p>`
-  },
-  q2: {
-    type: "q", phase: 2,
-    q: "Toont de bronhouder het werk zelf ook op diens eigen website?",
-    map: ["Toont de bronhouder het", "zelf op de eigen website?"], x: 470, y: 530, w: 240,
-    answers: [
-      { label: "Ja", short: "Ja", to: "q3",
-        hint: "Het werk staat vrij toegankelijk op het open internet, op de site van de bronhouder." },
-      { label: "Nee", short: "Nee", to: "q5",
-        hint: "Het staat er niet, achter een inlog, of alleen beschikbaar voor Collectie Nederland." }
-    ],
-    help: `<p>Embedden en framen mogen alleen als de bronhouder het werk rechtmatig én op het open internet heeft geplaatst. Dan bereik je met Collectie Nederland geen nieuw publiek (HvJ EU, Svensson, C-466/12).</p>
-      <p>Staat het werk achter een slotje, of heeft de bronhouder het alleen voor Collectie Nederland beschikbaar gemaakt? Dan is expliciete toestemming van de rechthebbende nodig.</p>`
-  },
-  q3: {
-    type: "q", phase: 2,
-    q: "Heeft de bronhouder maatregelen genomen om embedding tegen te houden?",
-    map: ["Maatregelen tegen", "embedding genomen?"], x: 330, y: 640, w: 200,
-    answers: [
-      { label: "Ja", short: "Ja", to: "r_no_embed",
-        hint: "Bijvoorbeeld hotlinkbeveiliging of een blokkade op framen." },
-      { label: "Nee", short: "Nee", to: "q4",
-        hint: "Het beeld laadt gewoon als je het buiten de site van de bronhouder opvraagt." }
-    ],
-    help: `<p>Een bronhouder mag technisch tegenhouden dat anderen zijn beelden embedden of framen. Soms is dat ook afgesproken met de rechthebbende. Heeft de bronhouder zo’n maatregel genomen, dan embed je het werk niet.</p>
-      <p>Een technische maatregel omzeil je nooit, ook niet als het technisch kan. Staat het werk achter een slot, zoals een inlog, dan blijft het daar (HvJ EU, VG Bild-Kunst, C-392/19).</p>
-      <p class="tip">Laadt het beeld niet buiten de website van de bronhouder, krijg je een foutmelding, of opent de pagina niet in een frame? Dan is er waarschijnlijk een maatregel.</p>
-      <p class="tip">Bij een beheerder van de rijkscollectie ligt zo’n maatregel niet voor de hand. Die moet geautomatiseerd kunnen aansluiten op het systeem van de minister (art. 2.2 Rbr) en zijn verplichtingen uit de Erfgoedwet nakomen. Kom je er toch een tegen, ga dan in gesprek met de bronhouder.</p>`
-  },
-  q4: {
-    type: "q", phase: 2,
-    q: "Heeft de bronhouder een overeenkomst met Pictoright?",
-    map: ["Overeenkomst met", "Pictoright?"], x: 170, y: 750, w: 180,
-    answers: [
-      { label: "Ja", short: "Ja", to: "r_pictoright",
-        hint: "De bronhouder heeft voor (een deel van) de collectie afspraken met Pictoright." },
-      { label: "Nee / weet ik niet", short: "Nee / weet ik niet", to: "r_low",
-        hint: "Geen overeenkomst bekend." }
-    ],
-    help: `<p>Pictoright-overeenkomsten bevatten vaak afspraken over embedden door derden. De digitaliseringsovereenkomst tussen Pictoright en RCE eist bijvoorbeeld dat downloaden en embedden door derden wordt verhinderd.</p>
-      <p>Bronhouders weten niet altijd wat er in hun overeenkomst staat. Daarom is ‘ja’ een reden om eerst na te vragen.</p>
-      <p class="tip">Gaat het om de RCE-Kunstcollectie? Die komt via de Linked Data Voorziening van de RCE op CN.nl 2.0. Embedden mag volgens het EU-recht, maar het contract met Pictoright, dat loopt tot 2030, verbiedt het voor deze beelden; CN.nl mag dat pas als de afspraken zijn aangepast. Zie de <a href="${OVERLEG}">overlegpagina</a>.</p>`
-  },
-  q5: {
-    type: "q", phase: 2,
-    q: "Heb je toestemming van de rechthebbende om het werk te tonen?",
-    map: ["Toestemming van", "de rechthebbende?"], x: 800, y: 750, w: 210,
-    answers: [
-      { label: "Ja, bijvoorbeeld door een overeenkomst of CC-licentie", short: "Ja", to: "r_show",
-        hint: "Een overeenkomst met bronhouder of rechthebbende, of een Creative Commons-licentie." },
-      { label: "Nee", short: "Nee", to: "r_no_show",
-        hint: "Er is geen toestemming, of het is onduidelijk." }
-    ],
-    help: `<p>Zonder toestemming geen hosting. Toestemming komt uit een overeenkomst met de bronhouder of rechthebbende, of uit een Creative Commons-licentie.</p>
-      <p>Alleen de rechthebbende mag een CC-licentie toekennen. Een Rights Statement zoals <em>InCopyright</em> beschrijft alleen de rechtenstatus en geeft geen toestemming.</p>
-      <p class="tip">Ga je thumbnails opslaan? Dan moet de toestemming daar ook expliciet over gaan.</p>
-      <p class="tip">Host RCE op verzoek van de bronhouder, met een aansluitovereenkomst? Dan kan RCE zich mogelijk beroepen op de hostingvrijstelling (art. 6 DSA). Die vereist onder meer dat de leverancier niet onder gezag of toezicht van het platform staat. Of dat opgaat voor rijksmusea is onzeker, omdat de Rbr hen verplicht aan te sluiten op het systeem van de minister. Ga daar niet zonder juridisch advies van uit.</p>`
-  },
-
-  // Uitkomsten van deel 1
-  r_pd: {
-    type: "r", tone: "ok", stamp: "Publiek domein",
-    map: ["Mag: publiek", "domein"], x: 90, y: 350, w: 160,
-    title: "Je mag de afbeelding tonen.",
-    risk: "Zeer laag",
-    basis: "Auteursrecht verlopen; een getrouwe reproductie van een plat werk krijgt geen eigen recht (art. 14 DSM-richtlijn)",
-    why: () => "Het werk is publiek domein. Een getrouwe foto of scan van een plat werk voegt geen eigen creatie toe, dus ook op de afbeelding rust geen auteursrecht. Je mag de afbeelding embedden en zelf hosten, ook als thumbnail.",
-    next: [
-      "Gebruik in het rechtenveld de Public Domain Mark (PDM). Het rapport raadt CC0 af voor museale collecties.",
-      "Check of er geen andere rechten spelen, zoals portretrecht van herkenbare personen.",
-      "Vermeld de maker en de bronhouder bij het werk."
-    ]
-  },
-  r_cc: {
-    type: "r", tone: "ok", stamp: "Toegestaan (CC)",
-    map: ["Mag: onder", "CC-voorwaarden"], x: 900, y: 240, w: 160,
-    title: "Je mag het werk tonen onder de voorwaarden van de licentie.",
-    risk: "Laag, als de licentie van de rechthebbende komt",
-    basis: "Creative Commons-licentie of CC0-verklaring van de rechthebbende",
-    why: () => "Een CC-licentie of CC0-verklaring geeft actief toestemming om het werk te gebruiken en door te plaatsen, mits de rechthebbende die heeft gegeven. Klopt de licentie niet en host RCE het werk, dan kan RCE alsnog aansprakelijk zijn voor het openbaarmaken ervan.",
-    next: [
-      "Neem de licentie ongewijzigd over en toon de naamsvermelding die de licentie vraagt.",
-      "Leg vast waar de licentie vandaan komt, met een link naar de bron.",
-      "Komen dc:rights en edm:rights niet overeen? Vraag het na bij de bronhouder voordat je het werk toont.",
-      "Haal het werk direct offline als er een melding van inbreuk komt."
-    ]
-  },
-
-  // Uitkomsten van het stroomdiagram
-  r_pictoright: {
-    type: "r", tone: "warn", stamp: "Eerst controleren",
-    map: ["Controleer afspraken", "bij de bronhouder"], x: 90, y: 856, w: 160,
-    title: "Een overeenkomst met Pictoright bevat vaak afspraken over embedden. Controleer bij de bronhouder of deze gevolgd worden.",
-    risk: "Onzeker, tot je het hebt nagevraagd",
-    basis: "Overeenkomst tussen bronhouder en Pictoright",
-    why: () => "Pictoright-overeenkomsten verbieden of beperken vaak het embedden door derden. Embed je toch, dan kan dat ingaan tegen de afspraken waaronder de bronhouder het werk online mag tonen.",
-    next: [
-      "Vraag de bronhouder of de overeenkomst embedden door derden toestaat, en onder welke voorwaarden.",
-      "Is embedden beperkt toegestaan? Maak bij het beeld duidelijk dat Collectie Nederland het niet zelf host, bijvoorbeeld met ‘Beeld afkomstig van [website bronhouder]’.",
-      "Geen duidelijk antwoord? Toon dan alleen de beschrijving, met een link naar de pagina van de bronhouder.",
-      "Of sluit zelf een overeenkomst met Pictoright die embedden op Collectie Nederland toestaat. Dan mag embedden wel."    ]
-  },
-  r_low: {
-    type: "r", tone: "ok", stamp: "Zeer laag risico",
-    map: ["Zeer laag risico", "bij embedden"], x: 270, y: 856, w: 160,
-    title: "Je loopt een zeer laag risico bij het embedden van dit materiaal.",
-    risk: "Zeer laag",
-    basis: "Rechtspraak HvJ EU over embedden en framen",
-    why: () => "Het werk staat vrij toegankelijk op de site van de bronhouder en er is geen blokkade. RCE maakt dan geen eigen kopie en verricht geen auteursrechtelijke handeling. Staat het werk toch onrechtmatig online, dan is in de eerste plaats de bronhouder aansprakelijk.",
-    next: [
-      "Embed of frame het werk rechtstreeks vanaf de bronhouder.",
-      "Laat de bronhouder bevestigen dat embedden mag, bijvoorbeeld in de aansluitovereenkomst. Vraag daarbij of er afspraken met Pictoright of de rechthebbende zijn die embedden verbieden.",
-      "Sla geen eigen kopie of thumbnail op. Dan host je het werk en heb je toestemming nodig.",
-      "Haal de link onverwijld weg als er een melding van inbreuk binnenkomt.",
-      "Zijn er aanwijzingen dat het werk onrechtmatig online staat? Embed het dan niet."
-    ]
-  },
-  r_no_embed: {
-    type: "r", tone: "stop", stamp: "Niet embedden",
-    map: ["Niet", "embedden"], x: 450, y: 856, w: 160,
-    title: "Je mag het werk niet embedden.",
-    risk: "Hoog, als je de maatregel omzeilt",
-    basis: "HvJ EU, VG Bild-Kunst (C-392/19)",
-    why: () => "De bronhouder laat met een technische maatregel zien dat embedden niet de bedoeling is. Het Hof van Justitie oordeelde dat framen alleen mag als de oorspronkelijke aanbieder daar geen maatregelen tegen heeft genomen. Wie die omzeilt, maakt het werk zonder toestemming openbaar.",
-    next: [
-      "Omzeil de maatregel niet, ook niet door een eigen kopie of thumbnail te maken.",
-      "Toon de beschrijving met een gewone link naar de pagina van de bronhouder. Linken naar rechtmatig online materiaal mag vrijwel altijd.",
-      ERFGOEDWET,
-      "Is de bronhouder een beheerder van de rijkscollectie? Bespreek de maatregel met de bronhouder: die moet kunnen aansluiten op het systeem van de minister.",
-      "Wil je het beeld toch tonen? Vraag toestemming aan de rechthebbende, of sluit een overeenkomst met Pictoright die dat toestaat, en loop de keuzehulp opnieuw door."
-    ]
-  },
-  r_no_show: {
-    type: "r", tone: "stop", stamp: "Niet tonen",
-    map: ["Niet", "tonen"], x: 700, y: 856, w: 160,
-    title: "Je mag het werk niet tonen.",
-    risk: "Hoog, als je het toch toont",
-    basis: "Auteurswet: zonder toestemming geen verveelvoudiging of openbaarmaking",
-    why: () => viaEmbed()
-      ? "De bronhouder toont het werk niet zelf vrij toegankelijk online. Er is dus niets rechtmatig openbaars om naar te verwijzen, en zonder toestemming van de rechthebbende mag je het niet tonen."
-      : viaThumbs()
-      ? "Een thumbnail die RCE zelf maakt en opslaat is een verveelvoudiging, ook als het grote beeld geëmbed wordt. Zonder toestemming is dat een inbreuk, en een probleem raakt dan meteen alle thumbnails. Volgens de Q&A bij het rapport is dit het grootste risico."
-      : "Bij zelf hosten maakt RCE een kopie en zet die online. Zonder toestemming is dat een inbreuk, en RCE is daar zelf volledig voor aansprakelijk.",
-    next: [
-      "Toon alleen de beschrijving (metadata), zonder beeld.",
-      ERFGOEDWET,
-      "Wil je toch een beeld bij de zoekresultaten? Embed dan ook de kleine versie bij de bronhouder, of laat thumbnails op het moment van opvragen maken zonder ze op te slaan.",
-      "Vraag toestemming aan de rechthebbende, eventueel via de bronhouder.",
-      "Komt het werk later wel vrij online bij de bronhouder? Loop de keuzehulp dan opnieuw door."
-    ]
-  },
-  r_show: {
-    type: "r", tone: "ok", stamp: "Toegestaan",
-    map: ["Je mag het", "werk tonen"], x: 890, y: 856, w: 160,
-    title: "Je mag het werk tonen.",
-    risk: "Laag, als de toestemming vastligt",
-    basis: "Toestemming van de rechthebbende (overeenkomst of CC-licentie)",
-    why: () => viaEmbed()
-      ? "De bronhouder toont het werk niet zelf openbaar, maar je hebt toestemming van de rechthebbende. Die toestemming moet het tonen op Collectie Nederland echt dekken."
-      : viaThumbs()
-      ? "Met toestemming van de rechthebbende mag RCE eigen thumbnails maken en opslaan, en het grote beeld embedden. De toestemming moet de thumbnails expliciet noemen: dat is een verveelvoudiging en bewerking."
-      : "Met toestemming van de rechthebbende mag RCE het werk zelf hosten en tonen. RCE verricht dan zelf de verveelvoudiging en openbaarmaking, dus de toestemming moet het gebruik op Collectie Nederland echt dekken.",
-    next: [
-      "Leg de toestemming vast: de overeenkomst, of de licentie met een link naar de bron.",
-      "Check of de toestemming ook geldt voor thumbnails en andere formaten die je opslaat.",
-      "Neem bij een CC-licentie de naamsvermelding en de licentievoorwaarden over.",
-      "Haal het werk direct offline als er toch een melding van inbreuk komt."
-    ]
-  }
-};
-
-// Ligging van pijlen in het schema: ex = waar de pijl de doos binnenkomt, side/ly = plek van het label
-const EDGES = {
-  "p1>q1": { ex: 640, side: "l", ly: 140 },
-  "p2>q1": { ex: 595, side: "l", ly: 250 },
-  "p3>q1": { ex: 555, side: "l", ly: 362 },
-  "p4>q1": { ex: 725, ly: 320 },
-  "q1>q5": { ex: 860, side: "l", ly: 508 },
-  "q2>q5": { ex: 750 },
-  "q5>r_show": { ex: 890 },
-  "q5>r_no_show": { ex: 700 }
-};
-const BAND_H = 408;
-
-// RCE-thesaurus Rechtenstatus en gebruiksrechten: labels en URI's komen daaruit
-const THESAURUS = "https://data.cultureelerfgoed.nl/rights.html";
-const rsPage = (code) => `https://rightsstatements.org/page/${code}/1.0/?language=nl`;
-const ccDeed = (path) => `https://creativecommons.org/${path}/deed.nl`;
-
-// Rechtenstatus en gebruiksrecht met de keuze in vraag 1 (p1); eu: false als Europeana het niet accepteert
-const RS = [
-  { group: "Rechtenstatus", sub: "Publiek domein en niet beschermd", href: "https://data.cultureelerfgoed.nl/rights/rechtenstatus.html" },
-  { label: "Publiek domein", codes: [["PDM", ccDeed("publicdomain/mark/1.0")]], says: "Het werk is publiek domein.", perm: ["ok", "Niet nodig"], pick: 0 },
-  { label: "Niet auteursrechtelijk beschermd – alleen niet-commercieel gebruik", codes: [["NoC-NC", rsPage("NoC-NC")]], says: "Geen auteursrecht, maar commercieel hergebruik is contractueel beperkt.", perm: ["ok", "Niet nodig voor tonen"], pick: 0 },
-  { label: "Niet auteursrechtelijk beschermd – andere wettelijke beperkingen", codes: [["NoC-OKLR", rsPage("NoC-OKLR")]], says: "Geen auteursrecht, wel een andere wettelijke beperking, bijvoorbeeld privacy.", perm: ["warn", "Check de beperking"], pick: 0 },
-  { label: "Niet auteursrechtelijk beschermd – contractuele beperkingen", codes: [["NoC-CR", rsPage("NoC-CR")]], says: "Geen auteursrecht, wel beperkingen uit een contract, bijvoorbeeld een schenkingsovereenkomst.", perm: ["warn", "Check het contract"], pick: 0, eu: false },
-  { label: "Niet auteursrechtelijk beschermd – Verenigde Staten", codes: [["NoC-US", rsPage("NoC-US")]], says: "Alleen in de Verenigde Staten niet beschermd. In Nederland kan het werk nog beschermd zijn.", perm: ["stop", "Nee, niet voor Nederland"], pick: 3, eu: false },
-  { label: "Geen bekend auteursrecht", codes: [["NKC", rsPage("NKC")]], says: "Na onderzoek is geen auteursrecht bekend, maar zeker is dat niet.", perm: ["warn", "Waarschijnlijk niet nodig"], pick: 3, eu: false },
-  { group: "Rechtenstatus", sub: "Beschermd" },
-  { label: "Auteursrechtelijk beschermd", codes: [["InC", rsPage("InC")]], says: "Het werk is auteursrechtelijk beschermd.", perm: ["stop", "Nee"], pick: 2 },
-  { label: "Auteursrechtelijk beschermd – onderwijsgebruik toegestaan", codes: [["InC-EDU", rsPage("InC-EDU")]], says: "Beschermd; gebruik voor onderwijs is toegestaan.", perm: ["stop", "Nee, niet voor tonen op Collectie Nederland"], pick: 2 },
-  { label: "Auteursrechtelijk beschermd – niet-commercieel gebruik toegestaan", codes: [["InC-NC", rsPage("InC-NC")]], says: "Beschermd; de rechthebbende staat niet-commercieel gebruik toe.", perm: ["warn", "Mogelijk; vraag de toestemming op"], pick: 2, eu: false },
-  { label: "Auteursrechtelijk beschermd – EU-weeswerk", codes: [["InC-OW-EU", rsPage("InC-OW-EU")]], says: "Verweesd werk volgens de EU-richtlijn: de rechthebbende is niet te vinden.", perm: ["stop", "Alleen voor de instelling die het registreerde"], pick: 2 },
-  { label: "Auteursrechtelijk beschermd – rechthebbende(n) niet-lokaliseerbaar of niet-identificeerbaar", codes: [["InC-RUU", rsPage("InC-RUU")]], says: "Beschermd, maar de rechthebbende is niet te vinden of niet bekend.", perm: ["stop", "Nee"], pick: 2, eu: false },
-  { group: "Rechtenstatus", sub: "Onbekend" },
-  { label: "Auteursrecht niet beoordeeld", codes: [["CNE", rsPage("CNE")]], says: "De rechtenstatus is niet uitgezocht.", perm: ["stop", "Nee"], pick: 3 },
-  { label: "Auteursrecht onbekend", codes: [["UND", rsPage("UND")]], says: "Uitgezocht, maar niet vast te stellen.", perm: ["stop", "Nee"], pick: 3, eu: false },
-  { label: "Leeg", codes: [], says: "Er staat niets in het rechtenveld.", perm: ["stop", "Nee"], pick: 3 },
-  { group: "Gebruiksrecht / licentie", sub: "Alleen als er een rechthebbende is", href: "https://data.cultureelerfgoed.nl/rights/gebruiksrecht-licentie.html" },
-  { label: "Verklaring: afstand van rechten", codes: [["CC0", ccDeed("publicdomain/zero/1.0")]], says: "De rechthebbende doet afstand van zijn rechten, voor zover de wet dat toelaat.", perm: ["ok", "Ja"], pick: 1 },
-  { label: "Creative Commons-licenties", codes: [["CC BY", ccDeed("licenses/by/4.0")], ["BY-SA", ccDeed("licenses/by-sa/4.0")], ["BY-ND", ccDeed("licenses/by-nd/4.0")]], says: "Gebruik toegestaan met naamsvermelding, eventueel onder dezelfde voorwaarden delen of zonder bewerking.", perm: ["ok", "Ja, onder voorwaarden"], pick: 1 },
-  { label: "Creative Commons-licenties, niet-commercieel", codes: [["BY-NC", ccDeed("licenses/by-nc/4.0")], ["BY-NC-SA", ccDeed("licenses/by-nc-sa/4.0")], ["BY-NC-ND", ccDeed("licenses/by-nc-nd/4.0")]], says: "Als hierboven, maar alleen voor niet-commercieel gebruik.", perm: ["ok", "Ja, onder voorwaarden"], pick: 1 }
-];
-
-let steps = [{ id: "p1", pick: null }];
-const cur = () => steps[steps.length - 1];
-const $ = (s) => document.querySelector(s);
-const pickOf = (id) => { const s = steps.find((x) => x.id === id); return s ? s.pick : null; };
-const ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-function viaEmbed() { return pickOf("q1") === 0; }
-function viaThumbs() { return pickOf("q1") === 1; }
-
-function displayMode() {
-  const m = pickOf("q1");
-  if (m === null) return null;
-  if (m === 1) return "Embedden, met eigen thumbnails";
-  if (m === 2) return "Zelf hosten";
-  if (pickOf("q2") === 1) return "Embedden of framen (bron niet openbaar online)";
-  return "Embedden of framen";
-}
-
-// Waarom je op deze plek in het stroomdiagram zit
-function contexts() {
-  const out = [];
-  if (pickOf("p3") === 1) out.push("Het object is publiek domein, maar de foto ervan kan een eigen auteursrecht hebben. Je bepaalt nu de rechten op de foto: met ‘rechthebbende’ wordt hier de fotograaf bedoeld.");
-  if (pickOf("p2") === 2) out.push("Je weet niet of het werk publiek domein is, dus je behandelt het als beschermd.");
-  if (pickOf("p4") === 1) out.push("De CC-licentie in het rechtenveld is onzeker, dus je behandelt het werk als beschermd.");
-  if (viaThumbs()) out.push("Het grote beeld embed je, maar voor de thumbnails die je zelf opslaat heb je toestemming nodig.");
-  return out;
-}
-
-const URI_INC = "http://rightsstatements.org/vocab/InC/1.0/";
-const URI_PDM = "https://creativecommons.org/publicdomain/mark/1.0/";
-const SIGNAL_BASIS = `Bij rijkscollecties horen auteurs- en gebruiksrechten bij de registratie die de beheerder actueel moet houden (toelichting bij art. 2.2 Rbr). Herstel van het rechtenveld brengt volgens de Q&A bij het rapport zelf geen juridisch risico mee. De toegestane waarden staan in de RCE-thesaurus Rechtenstatus en gebruiksrechten: ${THESAURUS}`;
-
-// Maak URL's in platte tekst klikbaar voor op de pagina; de kopieertekst blijft plat
-const linkify = (s) => s.replace(/https?:\/\/[^\s]+[^\s.,)]/g, (u) => `<a href="${u}">${u}</a>`);
-
-// Wat er volgens je antwoorden niet klopt aan het rechtenveld
-function signals() {
-  const f = pickOf("p1"), w = pickOf("p2"), out = [];
-  if (f === 0 && w === 0) out.push(`Het rechtenveld zegt publiek domein, maar het werk is nog beschermd. Meld de fout aan de bronhouder; de juiste waarde is Auteursrechtelijk beschermd: ${URI_INC}`);
-  if (f === 0 && w === 2) out.push("Het rechtenveld zegt publiek domein, maar dat kon je niet bevestigen. Controleer maker en sterfjaar met de bronhouder.");
-  if (f === 0 && w === 1 && pickOf("p3") === 1) out.push("Het rechtenveld zegt publiek domein, maar dat geldt alleen voor het object. De foto kan eigen rechten hebben; vraag de bronhouder de rechten op de foto apart te vermelden.");
-  if (f === 3 && w === 0) out.push(`Het rechtenveld is leeg of onbepaald, terwijl het werk beschermd is. Vraag de bronhouder Auteursrechtelijk beschermd in te vullen: ${URI_INC}`);
-  if (f === 3 && w === 1) out.push(`Het rechtenveld is leeg of onbepaald, terwijl het werk publiek domein is. Vraag de bronhouder Publiek domein in te vullen: ${URI_PDM}`);
-  if (f === 1 && pickOf("p4") === 1) out.push("De CC-licentie is mogelijk niet door de rechthebbende gegeven. Neem haar niet over en meld dit aan de bronhouder.");
-  return out;
-}
-
-function answer(i) {
-  const node = N[cur().id];
-  if (node.type !== "q" || !node.answers[i]) return;
-  cur().pick = i;
-  steps.push({ id: node.answers[i].to, pick: null });
-  render(true);
-}
-function back() {
-  if (steps.length < 2) return;
-  steps.pop();
-  cur().pick = null;
-  render(true);
-}
-function goToStep(k) {
-  steps = steps.slice(0, k + 1);
-  cur().pick = null;
-  render(true);
-}
-function reset() {
-  steps = [{ id: "p1", pick: null }];
-  render(true);
-}
-function startWith(pick) {
-  steps = [{ id: "p1", pick }, { id: N.p1.answers[pick].to, pick: null }];
-  render(true);
-}
-function jumpTo(id) {
-  const k = steps.findIndex((s) => s.id === id);
-  if (k >= 0) return goToStep(k);
-  // kortste route vanaf de eerste vraag
-  const queue = [[{ id: "p1", pick: null }]];
-  while (queue.length) {
-    const path = queue.shift();
-    const last = path[path.length - 1];
-    if (last.id === id) { steps = path; return render(true); }
-    const node = N[last.id];
-    if (node.type !== "q") continue;
-    const order = node.answers.map((a, i) => i).sort((i, j) => !!node.answers[i].jumpLast - !!node.answers[j].jumpLast);
-    order.forEach((i) => {
-      const a = node.answers[i];
-      if (path.some((s) => s.id === a.to)) return;
-      const copy = path.map((s) => ({ ...s }));
-      copy[copy.length - 1].pick = i;
-      copy.push({ id: a.to, pick: null });
-      queue.push(copy);
-    });
-  }
-}
-
-function phaseChips(phase, isOutcome) {
-  const lbl = ["Welke rechten", "Hoe toon je het"];
-  return `<span class="phases">${lbl.map((l, i) => {
-    const p = i + 1;
-    const cls = isOutcome ? (p <= phase ? "done" : "") : (p < phase ? "done" : p === phase ? "now" : "");
-    return `<span class="phase ${cls}">Deel ${p}<span class="long"> · ${l}</span></span>`;
-  }).join("")}</span>`;
-}
-
-function renderStage() {
-  const node = N[cur().id];
-  const stage = $("#stage");
-  stage.style.animation = "none";
-  void stage.offsetWidth;
-  stage.style.animation = "";
-  const reachedPhase2 = steps.some((s) => N[s.id].phase === 2);
-  const ctx = (reachedPhase2 ? contexts() : []).map((c) => `<p class="context">${c}</p>`).join("");
-
-  if (node.type === "q") {
-    const n = steps.filter((s) => N[s.id].phase === node.phase).length;
-    stage.innerHTML = `
-      <div class="progress">
-        <span class="eyebrow">Vraag ${n}</span>
-        ${phaseChips(node.phase, false)}
-      </div>
-      <h2 id="stage-h" tabindex="-1">${node.q}</h2>
-      ${node.phase === 2 ? ctx : ""}
-      ${node.note ? `<p class="context">${node.note}</p>` : ""}
-      <div class="answers">
-        ${node.answers.map((a, i) => `
-          <button class="answer" type="button" data-i="${i}">
-            <span class="key" aria-hidden="true">${i + 1}</span>
-            <span><span class="lbl">${a.label}</span><span class="hint">${a.hint}</span></span>
-            ${ARROW}
-          </button>`).join("")}
-      </div>
-      <details class="help" open>
-        <summary>Waarom deze vraag?</summary>
-        <div class="help-body">${node.help}</div>
-      </details>
-      <div class="nav-row">
-        ${steps.length > 1 ? '<button class="btn" type="button" data-act="back">← Vorige vraag</button>' : ""}
-        <span class="kbd-hint">Toets <kbd>1</kbd>–<kbd>${node.answers.length}</kbd> om te kiezen, <kbd>←</kbd> om terug te gaan</span>
-      </div>`;
-  } else {
-    const mode = displayMode();
-    const sig = signals();
-    stage.innerHTML = `
-      <div class="progress">
-        <span class="stamp tone-${node.tone}">${node.stamp}</span>
-        ${phaseChips(reachedPhase2 ? 2 : 1, true)}
-      </div>
-      <h2 id="stage-h" tabindex="-1">${node.title}</h2>
-      ${ctx}
-      <div class="label-card tone-${node.tone}">
-        <div class="bar"></div>
-        <dl class="meta">
-          ${mode ? `<div><dt>Vertoning</dt><dd>${mode}</dd></div>` : ""}
-          <div><dt>Risico voor RCE</dt><dd>${node.risk}</dd></div>
-          <div><dt>Grondslag</dt><dd>${node.basis}</dd></div>
-        </dl>
-      </div>
-      ${sig.length ? `<div class="signals"><h3>Signaal voor het rechtenveld</h3><ul>${sig.map((s) => `<li>${linkify(s)}</li>`).join("")}</ul><p class="basis">${linkify(SIGNAL_BASIS)}</p></div>` : ""}
-      <div class="why"><h3>Waarom</h3><p>${node.why(steps)}</p></div>
-      <div class="next"><h3>Wat nu</h3><ul>${node.next.map((n) => `<li>${n}</li>`).join("")}</ul></div>
-      <div class="nav-row">
-        <button class="btn primary" type="button" data-act="copy">Kopieer advies</button>
-        <button class="btn" type="button" data-act="back">← Stap terug</button>
-        <button class="btn" type="button" data-act="reset">Nieuw werk checken</button>
-        <span class="copied" id="copied" role="status"></span>
-      </div>
-      <textarea id="copy-fallback" readonly hidden aria-label="Advies om te kopiëren"></textarea>`;
-  }
-}
-
-function renderRoute() {
-  let lastPhase = 0;
-  const items = [];
-  steps.forEach((s, k) => {
-    const node = N[s.id];
-    if (node.phase && node.phase !== lastPhase) {
-      if (node.phase === 2) items.push(`<li class="divider"><span>Stroomdiagram RCE</span></li>`);
-      lastPhase = node.phase;
-    }
-    if (node.type === "q" && s.pick !== null) {
-      items.push(`<li><button class="route-step" type="button" data-step="${k}" title="Terug naar deze vraag">
-        <span class="q">${node.q}</span><span class="a">${node.answers[s.pick].label}</span></button></li>`);
-    } else if (node.type === "q") {
-      items.push(`<li class="end"><div class="route-now"><span class="q">Nu</span><span class="a">${node.q}</span></div></li>`);
-    } else {
-      items.push(`<li class="end tone-${node.tone}"><div class="route-now"><span class="q">Uitkomst</span><span class="a">${node.stamp}</span></div></li>`);
-    }
-  });
-  $("#route").innerHTML = `<ol>${items.join("")}</ol>`;
-  $("#back-btn").disabled = steps.length < 2;
-}
-
-function renderMap() {
-  const H_Q = 44, H_R = 50;
-  const h = (n) => (n.type === "q" ? H_Q : H_R);
-  const onPath = new Set(steps.map((s) => s.id));
-  const taken = new Set(steps.filter((s) => s.pick !== null).map((s) => `${s.id}:${s.pick}`));
-  let edges = "", labels = "", nodes = "";
-
-  for (const [id, n] of Object.entries(N)) {
-    if (n.type !== "q") continue;
-    // antwoorden met hetzelfde doel worden één pijl met een gecombineerd label
-    const groups = new Map();
-    n.answers.forEach((a, i) => {
-      if (!groups.has(a.to)) groups.set(a.to, { shorts: [], picks: [] });
-      groups.get(a.to).shorts.push(a.short);
-      groups.get(a.to).picks.push(i);
-    });
-    for (const [to, g] of groups) {
-      const c = N[to];
-      const opt = EDGES[`${id}>${to}`] || {};
-      const ex = opt.ex ?? c.x;
-      const y0 = n.y + H_Q, ym = y0 + 18, y1 = c.y - 2;
-      const on = g.picks.some((i) => taken.has(`${id}:${i}`));
-      const ly = opt.ly ?? (ym + c.y) / 2 + 4;
-      const left = opt.side === "l";
-      const inBand = ly < BAND_H ? "in-band" : "";
-      edges += `<path class="edge ${on ? "taken" : ""}" d="M${n.x} ${y0} V${ym} H${ex} V${y1}" marker-end="url(#${on ? "mk-t" : "mk-d"})"/>`;
-      labels += `<text class="elabel ${inBand} ${on ? "taken" : ""}" x="${left ? ex - 7 : ex + 7}" y="${ly}" text-anchor="${left ? "end" : "start"}">${g.shorts.join(" / ")}</text>`;
-    }
-  }
-  for (const [id, n] of Object.entries(N)) {
-    const hh = h(n), x0 = n.x - n.w / 2;
-    const cls = ["node", n.type === "r" ? `leaf tone-${n.tone}` : "", onPath.has(id) ? "on-path" : "", cur().id === id ? "current" : "", id === "p1" || id === "q1" ? "root-q" : ""].join(" ");
-    const first = n.y + hh / 2 - (n.map.length - 1) * 8 + 4.5;
-    const tsp = n.map.map((t, k) => `<tspan x="${n.x}" y="${first + k * 16}">${t}</tspan>`).join("");
-    const aria = n.type === "q" ? `Ga naar vraag: ${n.q}` : `Toon uitkomst: ${n.stamp}`;
-    nodes += `<g class="${cls}" data-node="${id}" role="button" tabindex="0" aria-label="${aria}">
-      <rect x="${x0}" y="${n.y}" width="${n.w}" height="${hh}" rx="8"/>
-      <text text-anchor="middle">${tsp}</text></g>`;
-  }
-  $("#map").innerHTML = `
-    <svg class="map" viewBox="0 0 1000 920" role="group" aria-label="Stroomschema: mag ik dit werk tonen op Collectie Nederland?">
-      <defs>
-        <marker id="mk-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-default" d="M0 0 10 5 0 10z"/></marker>
-        <marker id="mk-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mk-taken" d="M0 0 10 5 0 10z"/></marker>
-      </defs>
-      <rect class="band" x="0" y="0" width="1000" height="${BAND_H}" rx="10"/>
-      <text class="bandlabel" x="14" y="26">Deel 1 · Welke rechten</text>
-      <text class="bandlabel" x="14" y="${BAND_H + 26}">Deel 2 · Stroomdiagram RCE</text>
-      ${edges}${labels}${nodes}
-    </svg>`;
-}
-
-function renderTable() {
-  const rows = RS.map((r) => r.group
-    ? `<tr class="group"><td colspan="4">${r.href ? `<a href="${r.href}">${r.group}</a>` : r.group}<span class="sub"> · ${r.sub}</span></td></tr>`
-    : `<tr>
-        <td><span class="label">${r.label}</span>
-          <span class="codes">${r.codes.map(([c, url]) => `<a class="code" href="${url}">${c}</a>`).join(" ")}</span>
-          ${r.eu === false ? '<span class="not-eu">Niet bij Europeana</span>' : ""}</td>
-        <td>${r.says}</td>
-        <td><span class="chip tone-${r.perm[0]}">${r.perm[1]}</span></td>
-        <td><button class="start" type="button" data-start="${r.pick}" title="Begin de keuzehulp met ${r.label}">Start →</button>
-          <span class="name">${N.p1.answers[r.pick].label}</span></td>
-      </tr>`).join("");
-  $("#rs-table").innerHTML = `
-    <thead><tr><th scope="col">Statement</th><th scope="col">Wat het zegt</th><th scope="col">Geeft toestemming?</th><th scope="col">In de keuzehulp</th></tr></thead>
-    <tbody>${rows}</tbody>`;
-}
-
-function render(focus) {
-  renderStage();
-  renderRoute();
-  renderMap();
-  if (focus) {
-    const h = $("#stage-h");
-    if (h) h.focus({ preventScroll: true });
-    const top = $("#stage").getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.6) $("#stage").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-}
-
-function adviceText() {
-  const node = N[cur().id];
-  const lines = ["Mag ik dit werk op Collectie Nederland tonen?", "", "Route:"];
-  steps.forEach((s) => {
-    const n = N[s.id];
-    if (n.type === "q" && s.pick !== null) lines.push(`- ${n.q} → ${n.answers[s.pick].label}`);
-  });
-  lines.push("", `Uitkomst: ${node.stamp}. ${node.title}`);
-  if (steps.some((s) => N[s.id].phase === 2)) contexts().forEach((c) => lines.push(`Let op: ${c}`));
-  const mode = displayMode();
-  if (mode) lines.push(`Vertoning: ${mode}`);
-  lines.push(`Risico voor RCE: ${node.risk}`, `Grondslag: ${node.basis}`);
-  const sig = signals();
-  if (sig.length) {
-    lines.push("", "Signaal voor het rechtenveld:");
-    sig.forEach((s) => lines.push(`- ${s}`));
-    lines.push(SIGNAL_BASIS);
-  }
-  lines.push("", `Waarom: ${node.why(steps)}`, "", "Wat nu:");
-  node.next.forEach((n) => lines.push(`- ${n}`));
-  lines.push("", "Bron: stroomdiagram en rapport ‘Auteursrecht x CollectieNederland’ (RCE).");
-  return lines.join("\n");
-}
-
-function copyAdvice() {
-  const text = adviceText();
-  const done = () => { $("#copied").textContent = "Gekopieerd"; };
-  const fallback = () => {
-    const ta = $("#copy-fallback");
-    ta.value = text;
-    ta.hidden = false;
-    ta.focus();
-    ta.select();
-    $("#copied").textContent = "Selecteer en kopieer de tekst hieronder";
-  };
-  try {
-    navigator.clipboard.writeText(text).then(done, fallback);
-  } catch (e) { fallback(); }
-}
-
-document.addEventListener("click", (e) => {
-  const a = e.target.closest(".answer");
-  if (a) return answer(+a.dataset.i);
-  const act = e.target.closest("[data-act]");
-  if (act) {
-    if (act.dataset.act === "back") return back();
-    if (act.dataset.act === "reset") return reset();
-    if (act.dataset.act === "copy") return copyAdvice();
-  }
-  const st = e.target.closest("[data-step]");
-  if (st) return goToStep(+st.dataset.step);
-  const nd = e.target.closest("[data-node]");
-  if (nd) return jumpTo(nd.dataset.node);
-  const sw = e.target.closest("[data-start]");
-  if (sw) return startWith(+sw.dataset.start);
-});
-$("#back-btn").addEventListener("click", back);
-$("#reset-btn").addEventListener("click", reset);
-
-document.addEventListener("keydown", (e) => {
-  const t = e.target instanceof Element ? e.target : document.body;
-  if (t.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
-  const nd = t.closest("[data-node]");
-  if (nd && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return jumpTo(nd.dataset.node); }
-  if (/^[1-9]$/.test(e.key)) answer(+e.key - 1);
-  else if (e.key === "ArrowLeft" || e.key === "Backspace") { if (steps.length > 1) { e.preventDefault(); back(); } }
-});
-
-renderTable();
-render(false);
-</script>
 </body>
 </html>
