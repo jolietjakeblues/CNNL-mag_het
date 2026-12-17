@@ -224,7 +224,7 @@ a { color: var(--accent); }
       <li><strong>CN.nl slaat geen beelden op</strong>: geen kopieën, geen eigen thumbnails.</li>
       <li><strong>Bevroren records verwijzen naar de bronhouder.</strong> Ook daar is het embedden.</li>
       <li><strong>De beelden op de MediaManager gaan naar verwachting niet mee naar CN.nl 2.0</strong>, omdat hosten juridisch een hoog risico is. De metadata gaat wel mee. Er is nog geen definitief besluit.</li>
-      <li><strong>De RCE-Kunstcollectie komt via de Linked Data Voorziening van de RCE.</strong> Embedden mag volgens het EU-recht, maar het contract met Pictoright verbiedt het; zie verderop.</li>
+      <li><strong>De RCE-Kunstcollectie komt via de Linked Data Voorziening van de RCE.</strong> Embedden mag volgens het EU-recht, maar Pictoright geeft contractueel (nog) geen toestemming; zie verderop.</li>
       <li><strong>CN.nl 2.0 gaat voor de zomer van 2027 live</strong> en vervangt de huidige CN.nl 1.0.</li>
     </ul>
   </section>
@@ -322,7 +322,7 @@ a { color: var(--accent); }
     </div>
     <ol class="chain">
       <li><strong>Axiell Collections</strong><span>Het beheersysteem van de Kunstcollectie. Hieruit komen de beschrijvingen.</span></li>
-      <li><strong>Linked Data Voorziening (LDV)</strong><span>De RCE publiceert de openbare Kunstcollectie-data als open data, zonder inlog. Bij elk object staat de URI van de afbeelding; de LDV toont beschrijving en afbeelding samen.</span></li>
+      <li><strong>Linked Data Voorziening (LDV)</strong><span>Een ETL zet de openbare Kunstcollectie-data over naar de LDV, waar de RCE ze als open data publiceert. Bij elk object staat de URI van de afbeelding. Voor deze route moet bij de LDV een openbare viewer staan waarin de bezoeker de afbeeldingen kan zoeken en vinden. Er bestaan al twee viewers, nog achter een wachtwoord en op een voorlopig adres.</span></li>
       <li><strong>NDE-datasetregister</strong><span>De RCE meldt de dataset aan. CN.nl vindt hem hier.</span></li>
       <li><strong>CN.nl</strong><span>Embedt de afbeelding vanaf dezelfde RCE-URI, zonder kopie. Dat mag pas als de afspraken met Pictoright zijn aangepast; zie hieronder.</span></li>
     </ol>
@@ -338,8 +338,8 @@ a { color: var(--accent); }
       </div>
     </div>
     <div class="open stop">
-      <h3>Embedden mag, maar niet van Pictoright</h3>
-      <p><strong>Volgens het EU-recht mag embedden</strong>, zolang er geen nieuw publiek wordt bereikt (HvJ EU, Svensson, C-466/12). <strong>Het contract met Pictoright verbiedt het.</strong> Het legt de RCE voor de Kunstcollectie-beelden twee verplichtingen op:</p>
+      <h3>Embedden mag, maar Pictoright geeft (nog) geen toestemming</h3>
+      <p><strong>Volgens het EU-recht mag embedden</strong>, zolang er geen nieuw publiek wordt bereikt (HvJ EU, Svensson, C-466/12). <strong>Pictoright geeft contractueel (nog) geen toestemming.</strong> Het legt de RCE voor de Kunstcollectie-beelden twee verplichtingen op:</p>
       <ul>
         <li>de RCE toont de werken alleen online op een manier die reproductie verhindert, waaronder insluiten op een andere website (art. 7.4);</li>
         <li>de RCE spant zich maximaal in om te voorkomen dat de werken op een andere website worden ingesloten of geframed op een manier waarbij voor bezoekers niet direct duidelijk is dat die website ze niet host (art. 7.8).</li>
@@ -348,7 +348,7 @@ a { color: var(--accent); }
     </div>
     <ol class="questions">
       <li><span class="q">Geldt de publicatie via de LDV als openbaarmaking door de RCE, zodat CN.nl de beelden daarna mag embedden?</span>
-        <span class="a"><span class="chip tone-stop">Nog niet</span> De overeenkomst met Pictoright verbiedt dat de Kunstcollectie-beelden worden geëmbed. Eerst moeten de bepalingen worden aangepast.</span></li>
+        <span class="a"><span class="chip tone-stop">Nog niet</span> Pictoright geeft contractueel (nog) geen toestemming om de Kunstcollectie-beelden te embedden. Eerst moeten de bepalingen worden aangepast.</span></li>
       <li><span class="q">Hoe maakt CN.nl voor de bezoeker duidelijk dat het beeld van de RCE komt?</span>
         <span class="a"><span class="chip tone-ok">Beantwoord</span> Met een bronvermelding bij het beeld.</span></li>
       <li><span class="q">Moet onderscheid worden gemaakt tussen het auteursrecht op het werk, de rechten op de afbeelding en de technische manier van beschikbaar stellen?</span>
